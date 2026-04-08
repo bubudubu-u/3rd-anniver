@@ -49,6 +49,17 @@ html,body{height:100%;width:100%;overflow:hidden;background:var(--dark);font-fam
 /* ─── NAV ─── */
 nav{position:fixed;bottom:0;left:0;right:0;z-index:100;display:flex;overflow-x:auto;gap:0;background:rgba(13,0,8,.96);border-top:1px solid rgba(255,77,109,.2);-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x;}
 nav::-webkit-scrollbar{display:none;}
+/* ── QUIZ ── */
+.q-opt{background:rgba(255,255,255,.05);border:1px solid rgba(255,179,193,.2);border-radius:14px;padding:13px 16px;color:rgba(255,240,243,.9);font-size:.92rem;cursor:pointer;transition:all .2s;text-align:left;font-family:'Cormorant Garamond',serif;touch-action:manipulation;}
+.q-opt:active{transform:scale(.97);}
+.q-opt.correct{background:rgba(16,185,129,.18);border-color:#10b981;color:#6ee7b7;}
+.q-opt.wrong{background:rgba(255,77,109,.18);border-color:var(--rose);color:var(--blush);}
+.lb-row{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,.03);border-radius:10px;margin-bottom:6px;}
+.lb-rank{font-family:'Playfair Display',serif;color:var(--gold);font-size:1rem;min-width:24px;}
+.lb-name{color:rgba(255,240,243,.85);font-size:.88rem;flex:1;}
+.lb-score{color:var(--gold);font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;}
+.lb-date{color:rgba(255,179,193,.4);font-size:.7rem;font-style:italic;}
+@keyframes starTwinkle{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.6;transform:scale(.85);}}
 .nb2{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 14px 12px;background:none;border:none;color:rgba(255,179,193,.55);font-size:.6rem;letter-spacing:.5px;cursor:pointer;transition:color .2s,background .2s;font-family:'Cormorant Garamond',serif;min-width:64px;touch-action:manipulation;}
 .nb2 .ni{font-size:1.3rem;}
 .nb2.active{color:#fff;background:rgba(255,77,109,.18);}
@@ -441,6 +452,28 @@ nav::-webkit-scrollbar{display:none;}
 #scrollArrows.visible{display:flex;pointer-events:all;}
 .sarr{width:44px;height:44px;border-radius:50%;background:rgba(255,77,109,.82);border:2px solid rgba(255,179,193,.45);color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(255,77,109,.45);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform .1s,background .1s;}
 .sarr:active{transform:scale(.88);background:rgba(201,24,74,.95);}
+
+/* ══════════════════════════════════════════
+   PAGE 17: CAKE CUTTING 🎂
+══════════════════════════════════════════ */
+#p17{gap:14px;padding-bottom:40px;}
+.cake-scene{position:relative;width:min(340px,92vw);margin:0 auto;flex-shrink:0;}
+.cake-svg-wrap{width:100%;display:flex;justify-content:center;filter:drop-shadow(0 10px 40px rgba(255,77,109,.35));}
+#cakeSvg{cursor:pointer;transition:transform .15s;}
+#cakeSvg:active{transform:scale(.97);}
+.cake-instruction{font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--blush);text-align:center;animation:glow 2s ease-in-out infinite alternate;flex-shrink:0;}
+.cake-msg-box{background:linear-gradient(135deg,rgba(255,215,0,.1),rgba(255,77,109,.06));border:1px solid rgba(255,215,0,.3);border-radius:20px;padding:20px 18px;max-width:480px;width:100%;text-align:center;opacity:0;transform:scale(.85);transition:all .5s cubic-bezier(.175,.885,.32,1.275);flex-shrink:0;}
+.cake-msg-box.show{opacity:1;transform:scale(1);}
+.cake-msg-title{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--gold);margin-bottom:8px;}
+.cake-msg-text{color:rgba(255,240,243,.85);font-size:.95rem;font-style:italic;line-height:1.8;}
+.candle-flames{animation:flicker .7s ease-in-out infinite alternate;}
+@keyframes flicker{0%{transform:scaleY(1) translateY(0);opacity:1;}100%{transform:scaleY(.85) translateY(2px);opacity:.8;}}
+.knife-anim{transition:transform .6s cubic-bezier(.68,-.55,.265,1.55);}
+.cake-wishes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:480px;width:100%;flex-shrink:0;}
+.wish-pill{background:rgba(255,77,109,.12);border:1px solid rgba(255,179,193,.25);border-radius:30px;padding:8px 16px;color:rgba(255,240,243,.8);font-size:.82rem;font-style:italic;font-family:'Cormorant Garamond',serif;}
+.blow-btn{background:linear-gradient(135deg,var(--rose),var(--deep));border:none;border-radius:30px;padding:13px 32px;color:#fff;font-family:'Dancing Script',cursive;font-size:1.2rem;cursor:pointer;box-shadow:0 6px 24px rgba(255,77,109,.4);transition:transform .2s,box-shadow .2s;flex-shrink:0;}
+.blow-btn:active{transform:scale(.95);box-shadow:0 3px 12px rgba(255,77,109,.3);}
+.cake-step{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;}
 </style>
 </head>
 <body>
@@ -943,6 +976,175 @@ nav::-webkit-scrollbar{display:none;}
       </div>
     </div>
 
+    <!-- P13 QUIZ -->
+    <div class="page" id="p13">
+      <div class="ptitle">How Well Do You Know Me? 💭</div>
+      <div class="pdiv"><span>🧠</span></div>
+      <div id="quizContainer" style="width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px;flex-shrink:0;padding-bottom:80px;">
+
+        <!-- PLAYER SELECT -->
+        <div id="quizPlayerSelect" style="text-align:center;">
+          <div style="font-size:3.5rem;margin-bottom:12px;">🎯</div>
+          <div style="font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--blush);margin-bottom:6px;">Quiz Time! 💕</div>
+          <div style="color:rgba(255,179,193,.6);font-size:.88rem;font-style:italic;margin-bottom:24px;line-height:1.6;">Pehle batao — tum kaun ho?</div>
+          <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+            <button onclick="selectPlayer('ashu')" style="background:linear-gradient(135deg,#1e3a5f,#0d1b2a);border:2px solid #90caf9;border-radius:20px;padding:20px 18px;color:#fff;cursor:pointer;width:140px;transition:transform .2s;font-family:'Cormorant Garamond',serif;" ontouchstart="this.style.transform='scale(.95)'" ontouchend="this.style.transform='scale(1)'">
+              <div style="font-size:2.4rem;margin-bottom:6px;">🪐</div>
+              <div style="font-family:'Dancing Script',cursive;font-size:1.3rem;color:#90caf9;">Ashutosh</div>
+              <div style="font-size:.72rem;color:rgba(144,202,249,.6);margin-top:4px;font-style:italic;">Muskan ke sawaaal</div>
+            </button>
+            <button onclick="selectPlayer('muskan')" style="background:linear-gradient(135deg,#7b1f3a,#3d0f1e);border:2px solid #f48fb1;border-radius:20px;padding:20px 18px;color:#fff;cursor:pointer;width:140px;transition:transform .2s;font-family:'Cormorant Garamond',serif;" ontouchstart="this.style.transform='scale(.95)'" ontouchend="this.style.transform='scale(1)'">
+              <div style="font-size:2.4rem;margin-bottom:6px;">🌸</div>
+              <div style="font-family:'Dancing Script',cursive;font-size:1.3rem;color:#f48fb1;">Muskan</div>
+              <div style="font-size:.72rem;color:rgba(244,143,177,.6);margin-top:4px;font-style:italic;">Ashu ke sawaaal</div>
+            </button>
+          </div>
+          <div id="quizLeaderboard" style="margin-top:28px;"></div>
+        </div>
+
+        <div id="quizIntro" style="text-align:center;display:none;">
+          <div style="font-size:4rem;margin-bottom:10px;" id="introEmoji">🎯</div>
+          <div style="font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--blush);margin-bottom:8px;" id="introTitle">Quiz!</div>
+          <div style="color:rgba(255,179,193,.7);font-size:.9rem;font-style:italic;line-height:1.7;margin-bottom:20px;" id="introSub">10 sawaal</div>
+          <button onclick="startQuiz()" style="background:linear-gradient(135deg,var(--rose),var(--deep));border:none;border-radius:30px;padding:14px 36px;color:#fff;font-size:1.1rem;font-family:'Dancing Script',cursive;cursor:pointer;box-shadow:0 6px 20px rgba(255,77,109,.4);">Quiz Shuru Karo 💓</button>
+          <button onclick="backToPlayerSelect()" style="display:block;margin:12px auto 0;background:none;border:1px solid rgba(255,179,193,.25);border-radius:30px;padding:8px 22px;color:rgba(255,179,193,.55);font-size:.82rem;cursor:pointer;font-family:'Cormorant Garamond',serif;">← Wapas jao</button>
+        </div>
+        <div id="quizScreen" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <div style="color:var(--gold);font-family:'Playfair Display',serif;font-size:.85rem;" id="qProgress">Sawaal 1/10</div>
+            <div style="color:rgba(255,179,193,.6);font-size:.8rem;" id="qScore">Score: 0</div>
+          </div>
+          <div style="height:4px;background:rgba(255,255,255,.08);border-radius:4px;margin-bottom:18px;overflow:hidden;">
+            <div id="qProgressBar" style="height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:4px;transition:width .4s;width:10%;"></div>
+          </div>
+          <div id="qText" style="font-family:'Playfair Display',serif;color:#fff;font-size:1rem;line-height:1.7;margin-bottom:18px;background:rgba(255,77,109,.08);border:1px solid rgba(255,179,193,.15);border-radius:16px;padding:16px 18px;"></div>
+          <div id="qOptions" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <div id="qFeedback" style="display:none;margin-top:12px;border-radius:12px;padding:12px 16px;font-style:italic;font-size:.9rem;line-height:1.6;"></div>
+          <button id="qNextBtn" onclick="nextQuestion()" style="display:none;margin-top:14px;background:linear-gradient(135deg,var(--rose),var(--deep));border:none;border-radius:30px;padding:12px 28px;color:#fff;font-size:1rem;font-family:'Cormorant Garamond',serif;cursor:pointer;width:100%;">Agla Sawaal ➡️</button>
+        </div>
+        <div id="quizResult" style="display:none;text-align:center;">
+          <div id="resultEmoji" style="font-size:4rem;margin-bottom:10px;"></div>
+          <div style="font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--blush);margin-bottom:6px;" id="resultTitle"></div>
+          <div style="color:rgba(255,240,243,.8);font-size:.95rem;line-height:1.7;margin-bottom:14px;" id="resultMsg"></div>
+          <div style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold);margin:10px 0;" id="resultScore"></div>
+          <button onclick="retryQuiz()" style="background:rgba(255,77,109,.2);border:1px solid rgba(255,77,109,.4);border-radius:30px;padding:12px 28px;color:var(--blush);font-size:1rem;cursor:pointer;margin-top:6px;">Phir Khelna Hai 🔄</button>
+          <div id="resultLeaderboard" style="margin-top:20px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P14 SCRATCH CARD -->
+    <div class="page" id="p14">
+      <div class="ptitle">Secret Message 💌</div>
+      <div class="pdiv"><span>🤫</span></div>
+      <div style="width:100%;max-width:480px;display:flex;flex-direction:column;align-items:center;gap:16px;flex-shrink:0;padding-bottom:80px;">
+        <div style="color:rgba(255,179,193,.65);font-style:italic;font-size:.9rem;text-align:center;line-height:1.7;">Scratch karke apna secret message reveal karo 💕<br><span style="font-size:.78rem;opacity:.7;">Finger se scratch karo</span></div>
+        <div id="scratchWrap" style="position:relative;width:min(320px,90vw);height:200px;border-radius:20px;overflow:hidden;box-shadow:0 10px 40px rgba(255,77,109,.3);">
+          <div id="scratchMsg" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a0010,#0d0520);padding:20px;text-align:center;">
+            <div id="scratchMsgContent" style="font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--blush);line-height:1.7;"></div>
+          </div>
+          <canvas id="scratchCanvas" style="position:absolute;inset:0;cursor:pointer;touch-action:none;border-radius:20px;"></canvas>
+        </div>
+        <button onclick="newScratchCard()" id="newCardBtn" style="display:none;background:linear-gradient(135deg,var(--rose),var(--deep));border:none;border-radius:30px;padding:12px 28px;color:#fff;font-size:1rem;font-family:'Dancing Script',cursive;cursor:pointer;box-shadow:0 6px 20px rgba(255,77,109,.35);">Naya Message 💌</button>
+        <div style="background:rgba(255,77,109,.08);border:1px solid rgba(255,179,193,.15);border-radius:14px;padding:12px 16px;text-align:center;width:100%;">
+          <div style="color:var(--gold);font-family:'Dancing Script',cursive;font-size:1.1rem;margin-bottom:4px;">💝 Messages Collection</div>
+          <div style="color:rgba(255,179,193,.55);font-size:.78rem;font-style:italic;" id="scratchCount">Scratch karo aur message dekhlo...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P15 NIGHT SKY -->
+    <div class="page" id="p15">
+      <div class="ptitle">Hamare Sitare ✨</div>
+      <div class="pdiv"><span>🌌</span></div>
+      <div style="width:100%;max-width:500px;display:flex;flex-direction:column;align-items:center;gap:14px;flex-shrink:0;padding-bottom:80px;">
+        <div style="color:rgba(255,179,193,.6);font-style:italic;font-size:.85rem;text-align:center;line-height:1.7;">Raat ke aasmaan mein — ek sitara tumhara, ek mera 💫</div>
+        <div id="nightSkyWrap" style="position:relative;width:100%;aspect-ratio:1/1;max-width:400px;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 40% 30%,#0d0535,#020010 70%);box-shadow:0 10px 50px rgba(100,60,255,.3);border:1px solid rgba(100,60,255,.2);">
+          <canvas id="nightSkyCanvas" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
+          <div id="ashuStarLabel" style="position:absolute;display:flex;flex-direction:column;align-items:center;pointer-events:none;">
+            <div style="font-size:1.8rem;filter:drop-shadow(0 0 12px #90caf9);animation:starTwinkle 2s ease-in-out infinite;">⭐</div>
+            <div style="font-family:'Dancing Script',cursive;font-size:1rem;color:#90caf9;text-shadow:0 0 10px #90caf9;white-space:nowrap;">Ashutosh 💙</div>
+          </div>
+          <div id="muskanStarLabel" style="position:absolute;display:flex;flex-direction:column;align-items:center;pointer-events:none;">
+            <div style="font-size:1.8rem;filter:drop-shadow(0 0 12px #f48fb1);animation:starTwinkle 2.3s ease-in-out infinite;">🌟</div>
+            <div style="font-family:'Dancing Script',cursive;font-size:1rem;color:#f48fb1;text-shadow:0 0 10px #f48fb1;white-space:nowrap;">Muskan 💗</div>
+          </div>
+          <svg id="constellationSvg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></svg>
+        </div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,179,193,.15);border-radius:16px;padding:14px 18px;text-align:center;width:100%;">
+          <div style="font-family:'Dancing Script',cursive;font-size:1.2rem;color:var(--blush);margin-bottom:6px;">💫 Tumhara Sitara</div>
+          <div style="color:rgba(255,240,243,.75);font-size:.88rem;font-style:italic;line-height:1.7;">Jab bhi raat ko aasmaan dekho, yaad rakhna — ek sitara sirf tumhara hai. Aur uske paas, mera sitara hamesha tum pe nazar rakhta hai. 🌙</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P16 OUR UNIVERSE -->
+    <div class="page" id="p16">
+      <div class="ptitle">Our Universe 🌌</div>
+      <div class="pdiv"><span>💫</span></div>
+      <div style="width:100%;max-width:500px;display:flex;flex-direction:column;align-items:center;gap:14px;flex-shrink:0;padding-bottom:80px;">
+        <div style="color:rgba(255,179,193,.6);font-style:italic;font-size:.85rem;text-align:center;line-height:1.7;">Do planets — ek dusre ke around ghoomte hain, hamesha 💓</div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;max-width:380px;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#050020,#000010);box-shadow:0 0 60px rgba(157,78,221,.2);">
+          <canvas id="universeCanvas" style="width:100%;height:100%;display:block;"></canvas>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;">
+          <div style="background:rgba(100,149,237,.1);border:1px solid rgba(100,149,237,.25);border-radius:16px;padding:14px;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:4px;">🪐</div>
+            <div style="font-family:'Dancing Script',cursive;color:#90caf9;font-size:1.1rem;">Ashutosh</div>
+            <div style="color:rgba(144,202,249,.55);font-size:.75rem;font-style:italic;margin-top:4px;">Tumhara planet 💙</div>
+          </div>
+          <div style="background:rgba(244,143,177,.1);border:1px solid rgba(244,143,177,.25);border-radius:16px;padding:14px;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:4px;">🌸</div>
+            <div style="font-family:'Dancing Script',cursive;color:#f48fb1;font-size:1.1rem;">Muskan</div>
+            <div style="color:rgba(244,143,177,.55);font-size:.75rem;font-style:italic;margin-top:4px;">Mera planet 💗</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.2);border-radius:16px;padding:14px 18px;text-align:center;width:100%;">
+          <div style="font-family:'Dancing Script',cursive;color:var(--gold);font-size:1.2rem;margin-bottom:6px;">☀️ Hamare Beech Ka Pyaar</div>
+          <div style="color:rgba(255,240,243,.7);font-size:.85rem;font-style:italic;line-height:1.7;">Jaise planets apne star ke around ghoomte hain, waise hum dono ek dusre ki gravity mein hain — hamesha, bina ruke. 💕</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P17 CAKE CUTTING 🎂 -->
+    <div class="page" id="p17">
+      <div class="ptitle">Happy Anniversary! 🎂</div>
+      <div class="pdiv"><span>🎉</span></div>
+
+      <!-- Instruction label -->
+      <div class="cake-instruction" id="cakeInstr">Pehle mombattiyan bujhao! 🕯️</div>
+
+      <!-- Canvas cake -->
+      <div class="cake-scene">
+        <canvas id="cakeCanvas" width="320" height="300" style="display:block;margin:0 auto;border-radius:16px;cursor:pointer;touch-action:manipulation;"></canvas>
+      </div>
+
+      <!-- Blow button (step 1) -->
+      <button class="blow-btn" id="blowBtn">💨 Mombattiyan Bujhao</button>
+
+      <!-- Cut button (step 2, hidden) -->
+      <button class="blow-btn" id="cutBtn" style="display:none;background:linear-gradient(135deg,#c2185b,#880e4f);">✂️ Cake Kato!</button>
+
+      <!-- Wish message box -->
+      <div class="cake-msg-box" id="cakeMsgBox">
+        <div class="cake-msg-title">🎂 Happy 3rd Anniversary! 🎂</div>
+        <div class="cake-msg-text">
+          Teen saal ka yeh safar — hasne, rulane, ladne aur phir lipat jaane ka — sach mein kuch alag hi raha hai.<br><br>
+          Aaj ka yeh din sirf ek tarikh nahi, balki ek yaad hai jo hamesha dil mein rehti hai. Happy Anniversary Muskan! 💓
+        </div>
+      </div>
+
+      <!-- Wishes pills -->
+      <div class="cake-wishes">
+        <div class="wish-pill">🌹 3 Saal Mubarak</div>
+        <div class="wish-pill">💕 Pyaar Barhta Rahe</div>
+        <div class="wish-pill">✨ Hamesha Saath</div>
+        <div class="wish-pill">🎉 Khushiyan Hi Khushiyan</div>
+        <div class="wish-pill">💍 Forever Together</div>
+        <div class="wish-pill">🌙 Teri Meri Kahani</div>
+      </div>
+    </div>
+
   </div><!-- /pages -->
 
   <!-- BOTTOM NAV -->
@@ -959,6 +1161,11 @@ nav::-webkit-scrollbar{display:none;}
     <button class="nb2" ontouchstart="goPage(10)"><span class="ni">🪔</span>Tyohaar</button>
     <button class="nb2" ontouchstart="goPage(11)"><span class="ni">🤗</span>Hug</button>
     <button class="nb2" ontouchstart="goPage(12)"><span class="ni">📜</span>Agreement</button>
+    <button class="nb2" ontouchstart="goPage(13)"><span class="ni">🧠</span>Quiz</button>
+    <button class="nb2" ontouchstart="goPage(14)"><span class="ni">💌</span>Secret</button>
+    <button class="nb2" ontouchstart="goPage(15)"><span class="ni">✨</span>Sitare</button>
+    <button class="nb2" ontouchstart="goPage(16)"><span class="ni">🌌</span>Universe</button>
+    <button class="nb2" ontouchstart="goPage(17)"><span class="ni">🎂</span>Cake</button>
   </nav>
 </div>
 
@@ -1446,9 +1653,616 @@ function showFinalAgreement() {
   confettiBurst();
 }
 
+// ══════════════════════════════════════════════
+// 🧠 QUIZ
+// ══════════════════════════════════════════════
+
+// Questions for MUSKAN (about Ashu)
+const muskanQuestions = [
+  {q:"Mera favorite color kya hai?",opts:["Blue 💙","Red ❤️","Black 🖤","Green 💚"],ans:0,info:"Haan! Blue — bilkul tumhara rang 💙"},
+  {q:"Main kaun sa khana sabse zyada pasand karta hoon?",opts:["Pizza 🍕","Biryani 🍛","Momos 🥟","Burger 🍔"],ans:2,info:"Momos — aur tum jaanti thi na! 😄"},
+  {q:"Mujhe raat ko kab neend aati hai?",opts:["9 baje","11 baje","1 baje ke baad","Subah 3 baje"],ans:2,info:"Haan, raat ko jaagna meri aadat hai 🌙"},
+  {q:"Mera sabse bada sapna kya hai?",opts:["Ek bada ghar","Apna business","Tumhare saath zindagi","Foreign trip"],ans:2,info:"Tumhare saath ek pyaari si zindagi — yahi mera sapna hai 💕"},
+  {q:"Main gusse mein kya karta hoon?",opts:["Chup ho jaata hoon","Chillaata hoon","Bahar jaata hoon","Gana sunne lagta hoon"],ans:0,info:"Chup ho jaata hoon — aur tum samajh jaati ho na 🥺"},
+  {q:"Mera favorite time of day kya hai?",opts:["Subah","Dopahar","Shaam","Raat"],ans:3,info:"Raat — jab hum baat karte hain 💫"},
+  {q:"Main kab sabse zyada khush hota hoon?",opts:["Jab achha khana mile","Jab tum smile karo","Jab chutti mile","Jab movie aaye"],ans:1,info:"Tumhari ek smile — bas wohi kaafi hai 😊"},
+  {q:"Mujhe kaun sa dil se dara lagta hai?",opts:["Heights","Darkness","Tumhara gussa","Keeday"],ans:2,info:"Sachchi baat? Tumhara gussa sabse zyada 🥺"},
+  {q:"Main pehli baar tumse milne se pehle kaisa feel kar raha tha?",opts:["Excited","Nervous","Cool","Darr"],ans:1,info:"Bahut nervous tha — dil tez dhadak raha tha 💓"},
+  {q:"Agar main ek cheez forever rakh sakta toh kya rakhta?",opts:["Paisa","Yaadein","Tumhe","Sab kuch"],ans:2,info:"Tumhe — aur kuch nahi chahiye 💗"}
+];
+
+// Questions for ASHU (about Muskan)
+const ashuQuestions = [
+  {q:"Muskan ka favorite color kya hai?",opts:["Pink 🩷","Purple 💜","Yellow 💛","Red ❤️"],ans:0,info:"Haan! Pink — bilkul unki tarah 🩷"},
+  {q:"Muskan ko kaunsa khana sabse zyada pasand hai?",opts:["Pizza 🍕","Maggi 🍜","Ice cream 🍦","Rajma chawal 🍛"],ans:1,info:"Maggi — specially raat ko late night 😄"},
+  {q:"Muskan sabse zyada kab gusse mein hoti hai?",opts:["Jab ignore karo","Jab bhook lage","Jab plan cancel ho","Jab neend aaye"],ans:0,info:"Ignore karna — yahi sabse bura lagta hai unhe 🥺"},
+  {q:"Muskan ka sabse bada sapna kya hai?",opts:["Ek pyaari family","Ek successful career","Foreign trip","Tumhare saath zindagi"],ans:3,info:"Tumhare saath ek khoobsurat future — yahi unka sapna hai 💕"},
+  {q:"Muskan gusse mein kya karti hai?",opts:["Chup ho jaati hai","Ro deti hai","Block kar deti hai","Bahar nikal jaati hai"],ans:0,info:"Chup ho jaati hai — aur phir andar hi andar dard sahti hai 🥺"},
+  {q:"Muskan ka favorite time of day kya hai?",opts:["Subah","Raat","Shaam","Dopahar"],ans:1,info:"Raat — jab tumse baat hoti hai 💫"},
+  {q:"Muskan kab sabse zyada khush hoti hai?",opts:["Jab achha khana mile","Jab tum unhe surprise do","Jab chutti ho","Jab shopping karo"],ans:1,info:"Teri choti choti surprises — wahi unke liye duniya hain 😊"},
+  {q:"Muskan ko kaunsi cheez sabse zyada pasand nahi?",opts:["Jhooth","Late replies","Broken promises","Teeno"],ans:3,info:"Jhooth, late replies aur broken promises — teeno se nafrat hai unhe 💔"},
+  {q:"Muskan pehli baar tumse milne se pehle kaisi feel kar rahi thi?",opts:["Nervous","Excited","Cool","Confused"],ans:0,info:"Bahut nervous thi — lekin dil mein ek khaas excitement bhi thi 💓"},
+  {q:"Agar Muskan ek cheez forever rakh sakti toh kya rakhti?",opts:["Paisa","Tumhari yaadein","Tumhe","Apna time"],ans:2,info:"Tumhe — sirf tumhe 💗"}
+];
+
+let quizPlayer = null; // 'ashu' or 'muskan'
+let quizQuestions = [];
+let qIdx=0, qScore=0, qAnswered=false;
+const quizHistory = JSON.parse(localStorage.getItem('quizHistory')||'[]');
+
+function selectPlayer(player){
+  quizPlayer = player;
+  document.getElementById('quizPlayerSelect').style.display='none';
+  document.getElementById('quizIntro').style.display='block';
+  if(player === 'ashu'){
+    quizQuestions = ashuQuestions;
+    document.getElementById('introEmoji').textContent='🪐';
+    document.getElementById('introTitle').textContent='Ashu ka Quiz! 💙';
+    document.getElementById('introSub').innerHTML='10 sawaal hain — Muskan ke baare mein.<br>Dekho kitna jaante ho unhe 💕';
+  } else {
+    quizQuestions = muskanQuestions;
+    document.getElementById('introEmoji').textContent='🌸';
+    document.getElementById('introTitle').textContent='Muskan ka Quiz! 🩷';
+    document.getElementById('introSub').innerHTML='10 sawaal hain — Ashutosh ke baare mein.<br>Dekho kitna jaanti ho tum mujhe 💕';
+  }
+}
+
+function backToPlayerSelect(){
+  document.getElementById('quizIntro').style.display='none';
+  document.getElementById('quizPlayerSelect').style.display='block';
+  quizPlayer=null;
+}
+
+function renderLeaderboard(targetId){
+  const el=document.getElementById(targetId);
+  if(!el) return;
+  if(!quizHistory.length){el.innerHTML='<div style="color:rgba(255,179,193,.4);font-size:.8rem;font-style:italic;text-align:center;">Abhi tak koi attempt nahi hua</div>';return;}
+  const sorted=[...quizHistory].sort((a,b)=>b.score-a.score||new Date(b.date)-new Date(a.date));
+  const medals=['🥇','🥈','🥉'];
+  let html=`<div style="font-family:'Dancing Script',cursive;color:var(--gold);font-size:1.1rem;text-align:center;margin-bottom:10px;">🏆 Leaderboard</div>`;
+  sorted.slice(0,5).forEach((r,i)=>{
+    html+=`<div class="lb-row"><div class="lb-rank">${medals[i]||'#'+(i+1)}</div><div><div class="lb-name">${r.name}</div><div class="lb-date">${r.date}</div></div><div class="lb-score">${r.score}/10</div></div>`;
+  });
+  el.innerHTML=html;
+}
+
+function startQuiz(){
+  qIdx=0;qScore=0;qAnswered=false;
+  document.getElementById('quizIntro').style.display='none';
+  document.getElementById('quizScreen').style.display='block';
+  document.getElementById('quizResult').style.display='none';
+  showQuestion();
+}
+
+function showQuestion(){
+  const q=quizQuestions[qIdx];
+  qAnswered=false;
+  document.getElementById('qProgress').textContent=`Sawaal ${qIdx+1}/10`;
+  document.getElementById('qScore').textContent=`Score: ${qScore}`;
+  document.getElementById('qProgressBar').style.width=((qIdx+1)/10*100)+'%';
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qFeedback').style.display='none';
+  document.getElementById('qNextBtn').style.display='none';
+  const opts=document.getElementById('qOptions');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='q-opt';b.textContent=o;
+    b.onclick=()=>answerQ(i,b);
+    opts.appendChild(b);
+  });
+}
+
+function answerQ(i,btn){
+  if(qAnswered) return;
+  qAnswered=true;
+  const q=quizQuestions[qIdx];
+  const allBtns=document.querySelectorAll('.q-opt');
+  allBtns.forEach(b=>b.style.pointerEvents='none');
+  const fb=document.getElementById('qFeedback');
+  if(i===q.ans){
+    qScore++;
+    btn.classList.add('correct');
+    fb.style.cssText='display:block;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);border-radius:12px;padding:12px 16px;color:#6ee7b7;font-style:italic;font-size:.9rem;line-height:1.6;margin-top:12px;';
+    fb.innerHTML='✅ Sahi jawab! '+q.info;
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.ans].classList.add('correct');
+    fb.style.cssText='display:block;background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.3);border-radius:12px;padding:12px 16px;color:var(--blush);font-style:italic;font-size:.9rem;line-height:1.6;margin-top:12px;';
+    fb.innerHTML='❌ Galat! Sahi tha: '+q.opts[q.ans]+'<br><span style="opacity:.8;font-size:.85rem;">'+q.info+'</span>';
+  }
+  document.getElementById('qNextBtn').style.display='block';
+  document.getElementById('qNextBtn').textContent=qIdx<9?'Agla Sawaal ➡️':'Result Dekho 🎯';
+}
+
+function nextQuestion(){
+  qIdx++;
+  if(qIdx>=10) showResult();
+  else showQuestion();
+}
+
+function showResult(){
+  document.getElementById('quizScreen').style.display='none';
+  document.getElementById('quizResult').style.display='block';
+  const emojis=['😅','🙈','😊','💕','🌟','💫','🏆'];
+  const isAshu = quizPlayer==='ashu';
+  const titles=isAshu
+    ? ['Arre yaar!','Thoda aur jaano Muskan ko!','Achha tha!','Wah Ashu!','Bahut achha!','Almost Perfect!','Topper! 🥇']
+    : ['Arre yaar!','Thoda aur jaano mujhe!','Achha tha!','Wah Muskan!','Bahut achha!','Almost Perfect!','Topper! 🥇'];
+  const msgs=isAshu
+    ? [
+        'Koi baat nahi — abhi bahut time hai Muskan ko jaanne ka 💕',
+        'Thodi practice aur — phir dekhna tum beat kar doge! 😄',
+        'Accha score! Aur kuch secrets abhi baaki hain 😉',
+        'Tumne Muskan ko kaafi jaana hai — dil khush ho gaya 💓',
+        'Wow! Tum Muskan ko bahut samajhte ho 🥺💕',
+        'Lagbhag perfect! Ek dum Muskan ke wale ho tum 💗',
+        'PERFECT! Tum Muskan ko unse bhi zyada jaante ho 💍'
+      ]
+    : [
+        'Koi baat nahi — abhi bahut time hai mujhe jaanne ka 💕',
+        'Thodi practice aur — phir dekhna tum beat kar dogi! 😄',
+        'Accha score! Aur kuch secrets abhi baaki hain 😉',
+        'Tumne mujhe kaafi jaana hai — dil khush ho gaya 💓',
+        'Wow! Tum mujhe bahut samajhti ho 🥺💕',
+        'Lagbhag perfect! Ek dum meri wali ho tum 💗',
+        'PERFECT! Tum mujhe mujhse bhi zyada jaanti ho 💍'
+      ];
+  const level=Math.min(6,Math.floor(qScore/10*6+(qScore===10?1:0)));
+  document.getElementById('resultEmoji').textContent=emojis[level];
+  document.getElementById('resultTitle').textContent=titles[level];
+  document.getElementById('resultMsg').textContent=msgs[level];
+  document.getElementById('resultScore').textContent=qScore+'/10';
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('hi-IN');
+  const playerName = isAshu ? 'Ashu 💙' : 'Muskan 💗';
+  quizHistory.push({name:playerName,score:qScore,date:dateStr});
+  localStorage.setItem('quizHistory',JSON.stringify(quizHistory));
+  renderLeaderboard('resultLeaderboard');
+}
+
+function retryQuiz(){
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizIntro').style.display='none';
+  document.getElementById('quizPlayerSelect').style.display='block';
+  quizPlayer=null;
+  renderLeaderboard('quizLeaderboard');
+}
+
+// ══════════════════════════════════════════════
+// 💌 SCRATCH CARD
+// ══════════════════════════════════════════════
+const secretMsgs=[
+  "Tumhari aankhein dekh ke dil thham jaata hai... 💙",
+  "Tum mere liye sabse khaas ho — hamesha rahogi 💗",
+  "Teri muskan pe main apni saari duniya luta doon 🌸",
+  "Jab tum paas nahi hoti, toh lagta hai kuch adhura hai 🥺",
+  "Tumhare saath har pal jeetna chahta hoon 💍",
+  "Teri awaaz sunke din ban jaata hai mera 🎵",
+  "Main tujhse bahut zyada pyaar karta hoon — words nahi hain 💕",
+  "Tum meri sabse pyaari galti ho — jo main karna chahta hoon baar baar ❤️",
+  "Aaj bhi jab tumhe dekhta hoon, butterflies aate hain 🦋",
+  "Mere liye tum hi meri favourite story ho 📖💗"
+];
+let scratchRevealed=0, currentScratchIdx=0;
+
+function initScratch(){
+  currentScratchIdx=Math.floor(Math.random()*secretMsgs.length);
+  document.getElementById('scratchMsgContent').textContent=secretMsgs[currentScratchIdx];
+  
+  // ✅ FIX: Clone canvas to remove all previously stacked event listeners
+  const wrap=document.getElementById('scratchWrap');
+  const oldCanvas=document.getElementById('scratchCanvas');
+  const freshCanvas=oldCanvas.cloneNode(false);
+  freshCanvas.id='scratchCanvas';
+  oldCanvas.parentNode.replaceChild(freshCanvas,oldCanvas);
+  const canvas=freshCanvas;
+  
+  canvas.width=wrap.offsetWidth||320;
+  canvas.height=wrap.offsetHeight||200;
+  const ctx=canvas.getContext('2d');
+  // Draw scratch layer
+  const grd=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+  grd.addColorStop(0,'#c9184a');grd.addColorStop(.5,'#9d4edd');grd.addColorStop(1,'#ff4d6d');
+  ctx.fillStyle=grd;ctx.fillRect(0,0,canvas.width,canvas.height);
+  // Text on scratch layer
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='bold 18px serif';ctx.textAlign='center';
+  ctx.fillText('💌 Scratch karo!',canvas.width/2,canvas.height/2-10);
+  ctx.font='13px serif';ctx.fillText('Finger se ragdo...',canvas.width/2,canvas.height/2+16);
+  ctx.globalCompositeOperation='destination-out';
+  let scratching=false;
+  let alreadyRevealed=false; // ✅ FIX: prevent multiple fullyReveal calls
+  function getPos(e){const r=canvas.getBoundingClientRect();const sx=canvas.width/r.width;const sy=canvas.height/r.height;if(e.touches)return{x:(e.touches[0].clientX-r.left)*sx,y:(e.touches[0].clientY-r.top)*sy};return{x:(e.clientX-r.left)*sx,y:(e.clientY-r.top)*sy};}
+  function scratch(e){if(!scratching)return;e.preventDefault();const p=getPos(e);ctx.beginPath();ctx.arc(p.x,p.y,28,0,Math.PI*2);ctx.fill();checkRevealed();}
+  function checkRevealed(){if(alreadyRevealed)return;const d=ctx.getImageData(0,0,canvas.width,canvas.height).data;let t=0,c=0;for(let i=3;i<d.length;i+=4){t++;if(d[i]<128)c++;}if(c/t>.55){fullyReveal();}}
+  function fullyReveal(){if(alreadyRevealed)return;alreadyRevealed=true;ctx.clearRect(0,0,canvas.width,canvas.height);scratchRevealed++;document.getElementById('newCardBtn').style.display='block';document.getElementById('scratchCount').textContent=`${scratchRevealed} message${scratchRevealed>1?'s':''} dekh chuke ho 💌`;}
+  canvas.addEventListener('mousedown',e=>{scratching=true;scratch(e);});
+  canvas.addEventListener('mousemove',scratch);
+  canvas.addEventListener('mouseup',()=>scratching=false);
+  canvas.addEventListener('touchstart',e=>{scratching=true;scratch(e);},{passive:false});
+  canvas.addEventListener('touchmove',scratch,{passive:false});
+  canvas.addEventListener('touchend',()=>scratching=false);
+}
+
+function newScratchCard(){
+  document.getElementById('newCardBtn').style.display='none';
+  initScratch();
+}
+
+// ══════════════════════════════════════════════
+// 🌌 NIGHT SKY
+// ══════════════════════════════════════════════
+function initNightSky(){
+  const wrap=document.getElementById('nightSkyWrap');
+  const canvas=document.getElementById('nightSkyCanvas');
+  const W=wrap.offsetWidth||380, H=wrap.offsetHeight||380;
+  canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  const stars=[];
+  for(let i=0;i<120;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,a:Math.random(),da:(Math.random()-.5)*.02});
+  // Named star positions
+  const ashuPos={x:W*.32,y:H*.28};
+  const muskanPos={x:W*.68,y:H*.38};
+  // Position labels
+  const ashuLbl=document.getElementById('ashuStarLabel');
+  const muskanLbl=document.getElementById('muskanStarLabel');
+  ashuLbl.style.left=(ashuPos.x-45)+'px';ashuLbl.style.top=(ashuPos.y-55)+'px';
+  muskanLbl.style.left=(muskanPos.x-45)+'px';muskanLbl.style.top=(muskanPos.y-55)+'px';
+  // SVG constellation line
+  const svg=document.getElementById('constellationSvg');
+  svg.innerHTML=`<line x1="${ashuPos.x}" y1="${ashuPos.y}" x2="${muskanPos.x}" y2="${muskanPos.y}" stroke="rgba(255,179,193,.25)" stroke-width="1.5" stroke-dasharray="6,4"/>`;
+  let shootX=-10,shootY=0,shootActive=false,shootTimer=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // Twinkling stars
+    stars.forEach(s=>{s.a+=s.da;if(s.a>1||s.a<.1)s.da*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${s.a})`;ctx.fill();});
+    // Shooting star
+    shootTimer++;
+    if(shootTimer>200&&!shootActive){shootActive=true;shootX=Math.random()*W;shootY=Math.random()*(H*.4);shootTimer=0;}
+    if(shootActive){
+      ctx.beginPath();ctx.moveTo(shootX,shootY);ctx.lineTo(shootX-40,shootY-12);
+      ctx.strokeStyle='rgba(255,215,0,.75)';ctx.lineWidth=1.5;ctx.stroke();
+      shootX+=6;shootY+=2;
+      if(shootX>W+60)shootActive=false;
+    }
+    // Glow around named stars
+    const pulse=.7+.3*Math.sin(Date.now()/700);
+    [ashuPos,muskanPos].forEach((p,i)=>{
+      const grad=ctx.createRadialGradient(p.x,p.y,2,p.x,p.y,28);
+      grad.addColorStop(0,i===0?`rgba(144,202,249,${pulse})`:`rgba(244,143,177,${pulse})`);
+      grad.addColorStop(1,'transparent');
+      ctx.fillStyle=grad;ctx.beginPath();ctx.arc(p.x,p.y,28,0,Math.PI*2);ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ══════════════════════════════════════════════
+// 🌌 UNIVERSE CANVAS
+// ══════════════════════════════════════════════
+function initUniverse(){
+  const canvas=document.getElementById('universeCanvas');
+  const parent=canvas.parentElement;
+  const S=parent.offsetWidth||380;
+  canvas.width=S;canvas.height=S;
+  const ctx=canvas.getContext('2d');
+  const cx=S/2,cy=S/2;
+  let angle=0;
+  const bgStars=[];
+  for(let i=0;i<80;i++) bgStars.push({x:Math.random()*S,y:Math.random()*S,r:Math.random()*1.2+.2,a:Math.random()});
+
+  function drawUniverse(){
+    ctx.clearRect(0,0,S,S);
+    // Background stars
+    bgStars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${.2+s.a*.5})`;ctx.fill();});
+    // Sun/heart in center
+    ctx.save();ctx.font=`${S*.09}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    const glow=S*.09*(1+.07*Math.sin(Date.now()/600));
+    ctx.font=`${glow}px serif`;ctx.fillText('☀️',cx,cy);ctx.restore();
+    // Sun glow
+    const sg=ctx.createRadialGradient(cx,cy,5,cx,cy,S*.14);
+    sg.addColorStop(0,'rgba(255,215,0,.2)');sg.addColorStop(1,'transparent');
+    ctx.fillStyle=sg;ctx.beginPath();ctx.arc(cx,cy,S*.14,0,Math.PI*2);ctx.fill();
+    // Orbits
+    [S*.28,S*.42].forEach((r,i)=>{
+      ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+      ctx.strokeStyle=i===0?'rgba(144,202,249,.18)':'rgba(244,143,177,.18)';
+      ctx.lineWidth=1.5;ctx.setLineDash([4,6]);ctx.stroke();ctx.setLineDash([]);
+    });
+    // Ashutosh planet
+    const ax=cx+Math.cos(angle)*S*.28, ay=cy+Math.sin(angle)*S*.28;
+    const aGrad=ctx.createRadialGradient(ax-4,ay-4,2,ax,ay,S*.055);
+    aGrad.addColorStop(0,'#90caf9');aGrad.addColorStop(.6,'#1e3a5f');aGrad.addColorStop(1,'#0d1b2a');
+    ctx.beginPath();ctx.arc(ax,ay,S*.055,0,Math.PI*2);ctx.fillStyle=aGrad;ctx.fill();
+    ctx.beginPath();ctx.arc(ax,ay,S*.055,0,Math.PI*2);ctx.strokeStyle='rgba(144,202,249,.6)';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.font=`${S*.038}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🪐',ax,ay);
+    // Muskan planet
+    const mx=cx+Math.cos(angle*-.7+1.2)*S*.42, my=cy+Math.sin(angle*-.7+1.2)*S*.42;
+    const mGrad=ctx.createRadialGradient(mx-4,my-4,2,mx,my,S*.06);
+    mGrad.addColorStop(0,'#f8bbd9');mGrad.addColorStop(.6,'#7b1f3a');mGrad.addColorStop(1,'#3d0f1e');
+    ctx.beginPath();ctx.arc(mx,my,S*.06,0,Math.PI*2);ctx.fillStyle=mGrad;ctx.fill();
+    ctx.beginPath();ctx.arc(mx,my,S*.06,0,Math.PI*2);ctx.strokeStyle='rgba(244,143,177,.6)';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.font=`${S*.04}px serif`;ctx.fillText('🌸',mx,my);
+    // Love trail between planets
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(mx,my);
+    ctx.strokeStyle='rgba(255,179,193,.12)';ctx.lineWidth=1;ctx.setLineDash([3,8]);ctx.stroke();ctx.setLineDash([]);
+    // Heart near center
+    const ht=.5+.5*Math.abs(Math.sin(Date.now()/800));
+    ctx.globalAlpha=ht;ctx.font=`${S*.06}px serif`;ctx.fillText('💓',cx,cy+S*.18);ctx.globalAlpha=1;
+    angle+=.008;
+    requestAnimationFrame(drawUniverse);
+  }
+  drawUniverse();
+}
+
+// ══════════════════════════════════════════════
+// 🎂 CAKE CUTTING — CANVAS VERSION
+// ══════════════════════════════════════════════
+let cakeState = 'candles'; // 'candles' → 'knife' → 'done'
+let cakeRaf = null;
+let flameAnim = 0;
+let knifeY = -80;       // knife starts above canvas
+let knifeVisible = false;
+let cutProgress = 0;    // 0→1 cut line drawing
+let smokeOpacity = 0;
+let cakeInited = false;
+
+function initCakeCanvas() {
+  if (cakeInited) return;
+  cakeInited = true;
+
+  const canvas = document.getElementById('cakeCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = 320, H = 300;
+
+  // Button listeners — clean, no double-fire
+  const blowBtn = document.getElementById('blowBtn');
+  const cutBtn  = document.getElementById('cutBtn');
+
+  blowBtn.addEventListener('click', doBlowCandles);
+  blowBtn.addEventListener('touchstart', function(e){ e.preventDefault(); doBlowCandles(); }, {passive:false});
+
+  cutBtn.addEventListener('click', doCutCake);
+  cutBtn.addEventListener('touchstart', function(e){ e.preventDefault(); doCutCake(); }, {passive:false});
+
+  function drawCake(blown, kY, cutProg, smokeOp) {
+    ctx.clearRect(0, 0, W, H);
+
+    // ── Plate ──
+    ctx.save();
+    ctx.fillStyle = '#3d1830';
+    ctx.beginPath(); ctx.ellipse(160, 285, 128, 12, 0, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+
+    // ── Bottom tier ──
+    roundRect(ctx, 45, 200, 230, 75, 18, '#c2185b');
+    roundRect(ctx, 45, 200, 230, 22, 18, '#e91e63');
+    // cream scallop top
+    drawScallop(ctx, 45, 200, 230, '#fff', 0.45);
+    // dots
+    [90,130,170,210,250].forEach(x => {
+      ctx.beginPath(); ctx.arc(x, 238, 5, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fill();
+    });
+
+    // ── Middle tier ──
+    roundRect(ctx, 78, 135, 164, 68, 14, '#ad1457');
+    roundRect(ctx, 78, 135, 164, 20, 14, '#c2185b');
+    drawScallop(ctx, 78, 135, 164, '#fff', 0.35);
+    // "3 Years" text
+    ctx.save();
+    ctx.font = 'bold 15px "Dancing Script", cursive';
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.textAlign = 'center';
+    ctx.fillText('3 Years 💓', 160, 182);
+    ctx.restore();
+
+    // ── Top tier ──
+    roundRect(ctx, 106, 75, 108, 62, 12, '#880e4f');
+    roundRect(ctx, 106, 75, 108, 18, 12, '#ad1457');
+    drawScallop(ctx, 106, 75, 108, '#fff', 0.3);
+
+    // ── Frosting drips ──
+    [[131,75],[160,72],[189,75]].forEach(([x,y]) => {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+      ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x-2, y-18); ctx.stroke();
+      ctx.restore();
+    });
+
+    // ── Candles ──
+    const candles = [{x:131,y:75,color:'#ffd700'},{x:160,y:72,color:'#f48fb1'},{x:189,y:75,color:'#90caf9'}];
+    candles.forEach(c => {
+      roundRect(ctx, c.x-5, c.y-35, 10, 35, 5, c.color);
+    });
+
+    // ── Flames or Smoke ──
+    if (!blown) {
+      // Animated flames
+      const flicker = Math.sin(flameAnim) * 2;
+      candles.forEach(c => {
+        // Outer flame
+        ctx.save();
+        ctx.fillStyle = '#ff9800';
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y - 44 + flicker, 5, 9, 0, 0, Math.PI*2);
+        ctx.fill();
+        // Inner flame
+        ctx.fillStyle = '#ffeb3b';
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y - 44 + flicker, 3, 5.5, 0, 0, Math.PI*2);
+        ctx.fill();
+        ctx.restore();
+      });
+    } else {
+      // Smoke wisps
+      if (smokeOp > 0) {
+        candles.forEach(c => {
+          ctx.save();
+          ctx.strokeStyle = `rgba(180,180,180,${smokeOp * 0.5})`;
+          ctx.lineWidth = 2; ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(c.x, c.y - 36);
+          ctx.bezierCurveTo(c.x + 4, c.y - 46, c.x - 4, c.y - 56, c.x + 2, c.y - 66);
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+    }
+
+    // ── Knife (appears after candles blown) ──
+    if (knifeVisible) {
+      ctx.save();
+      // Knife starts from top-right, moves DOWN into cake
+      const kx = 240, ky = kY; // kY animates from -80 to 100
+      ctx.translate(kx, ky);
+      ctx.rotate(0.45); // ~25 deg angle
+
+      // Handle
+      roundRect(ctx, 0, 0, 55, 16, 8, '#5d4037');
+      // Brown grip lines
+      ctx.fillStyle = '#4e342e';
+      [12,22,32,42].forEach(x => {
+        ctx.fillRect(x, 2, 2, 12);
+      });
+      // Blade
+      ctx.fillStyle = '#e0e0e0';
+      ctx.beginPath();
+      ctx.moveTo(0, 5); ctx.lineTo(-65, 0); ctx.lineTo(-68, 16); ctx.lineTo(0, 12); ctx.closePath();
+      ctx.fill();
+      // Blade shine
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(-2, 7); ctx.lineTo(-60, 3); ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // ── Cut line (draws progressively) ──
+    if (cutProg > 0) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(160, 75);
+      ctx.lineTo(160, 75 + cutProg * 200);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // ── Sparkles after cut ──
+    if (cutProg >= 1) {
+      ctx.save();
+      ctx.font = '18px serif'; ctx.textAlign = 'center';
+      ctx.fillText('✨', 80, 80 + Math.sin(flameAnim)*5);
+      ctx.fillText('🌟', 240, 70 + Math.cos(flameAnim)*5);
+      ctx.font = '14px serif';
+      ctx.fillText('💫', 50, 160 + Math.sin(flameAnim*1.3)*4);
+      ctx.fillText('✨', 270, 150 + Math.cos(flameAnim*1.3)*4);
+      ctx.restore();
+    }
+  }
+
+  function animLoop() {
+    flameAnim += 0.12;
+
+    // Smoke fade
+    if (cakeState !== 'candles' && smokeOpacity < 1) smokeOpacity = Math.min(1, smokeOpacity + 0.04);
+
+    // Knife drop animation
+    if (knifeVisible && cakeState === 'knife') {
+      // just hover, don't drop yet
+    }
+    if (cakeState === 'cutting') {
+      if (knifeY < 100) knifeY += 5; // knife drops
+      if (knifeY >= 60 && cutProgress < 1) cutProgress = Math.min(1, cutProgress + 0.025);
+    }
+
+    drawCake(cakeState !== 'candles', knifeY, cutProgress, smokeOpacity);
+    cakeRaf = requestAnimationFrame(animLoop);
+  }
+
+  // Start loop
+  cakeRaf = requestAnimationFrame(animLoop);
+}
+
+function doBlowCandles() {
+  if (cakeState !== 'candles') return;
+  cakeState = 'knife';
+  knifeY = -80;
+  knifeVisible = true;
+
+  // UI changes
+  document.getElementById('blowBtn').style.display = 'none';
+  document.getElementById('cakeInstr').textContent = 'Ab cake kato! ✂️';
+  setTimeout(() => {
+    document.getElementById('cutBtn').style.display = 'block';
+  }, 600);
+
+  // Celebrate!
+  confettiBurst();
+  burst({clientX: window.innerWidth/2, clientY: window.innerHeight/2});
+}
+
+function doCutCake() {
+  if (cakeState !== 'knife') return;
+  cakeState = 'cutting';
+
+  document.getElementById('cutBtn').style.display = 'none';
+  document.getElementById('cakeInstr').textContent = '🎉 Cake Cut Ho Gaya! 🎉';
+
+  // After cut completes
+  setTimeout(() => {
+    cakeState = 'done';
+    confettiBurst(); confettiBurst();
+    burst({clientX: window.innerWidth/2, clientY: window.innerHeight/3});
+    burst({clientX: window.innerWidth*.3, clientY: window.innerHeight/2});
+    burst({clientX: window.innerWidth*.7, clientY: window.innerHeight/2});
+    document.getElementById('cakeMsgBox').classList.add('show');
+  }, 2200);
+}
+
+// Helper: rounded rect
+function roundRect(ctx, x, y, w, h, r, color) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fill();
+  ctx.restore();
+}
+
+// Helper: scallop edge
+function drawScallop(ctx, x, y, w, color, opacity) {
+  ctx.save();
+  ctx.strokeStyle = color; ctx.globalAlpha = opacity; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.beginPath();
+  const step = 16;
+  for (let i = x; i < x + w; i += step) {
+    ctx.quadraticCurveTo(i + step/2, y - 10, i + step, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+// ── Init cake page ──
+const _origGoPage2=goPage;
+goPage=function(n){
+  _origGoPage2(n);
+  if(n===13){renderLeaderboard('quizLeaderboard');document.getElementById('quizPlayerSelect').style.display='block';document.getElementById('quizIntro').style.display='none';document.getElementById('quizScreen').style.display='none';document.getElementById('quizResult').style.display='none';quizPlayer=null;}
+  if(n===14){setTimeout(initScratch,100);}
+  if(n===15){setTimeout(initNightSky,100);}
+  if(n===16){setTimeout(initUniverse,100);}
+  if(n===17){setTimeout(initCakeCanvas,100);}
+};
+
 // Init canvases when page 12 is visited
 const _origGoPage = goPage;
-
 
 </script>
 </body>
