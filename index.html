@@ -476,6 +476,220 @@ nav::-webkit-scrollbar{display:none;}
 .cake-step{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;}
 
 /* ══════════════════════════════════════════
+   PAGE 19: HUMARA RADIO 📻
+══════════════════════════════════════════ */
+#p19{gap:14px;padding-bottom:40px;justify-content:flex-start;padding-top:16px;}
+.radio-wrap{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;gap:18px;flex-shrink:0;}
+
+/* Radio body */
+.radio-body{
+  width:100%;
+  background:linear-gradient(160deg,#2a1a0e 0%,#1a0f06 40%,#251508 100%);
+  border-radius:22px 22px 18px 18px;
+  padding:20px 20px 24px;
+  box-shadow:
+    0 0 0 2px #8b5e2a,
+    0 0 0 4px #5c3a0a,
+    0 12px 40px rgba(0,0,0,.7),
+    inset 0 1px 0 rgba(255,200,100,.08),
+    inset 0 -2px 8px rgba(0,0,0,.4);
+  position:relative;
+}
+/* Top brand strip */
+.radio-brand{
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-size:.7rem;
+  letter-spacing:4px;
+  color:rgba(255,200,100,.4);
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+/* Speaker grille */
+.radio-speaker{
+  display:grid;
+  grid-template-columns:repeat(8,1fr);
+  gap:4px;
+  margin-bottom:16px;
+  padding:10px;
+  background:rgba(0,0,0,.35);
+  border-radius:10px;
+  border:1px solid rgba(139,94,42,.3);
+}
+.radio-speaker-dot{
+  aspect-ratio:1;
+  border-radius:50%;
+  background:rgba(80,50,20,.6);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.5);
+}
+.radio-speaker-dot.lit{
+  background:radial-gradient(circle,rgba(255,150,50,.5),rgba(180,80,20,.3));
+  box-shadow:0 0 4px rgba(255,120,30,.4);
+  animation:speakerPulse 0.4s ease-in-out infinite alternate;
+}
+@keyframes speakerPulse{0%{opacity:.6;}100%{opacity:1;}}
+
+/* Display screen */
+.radio-screen{
+  background:linear-gradient(135deg,#0a1a0a,#0d200d);
+  border-radius:10px;
+  border:2px solid #2a4a2a;
+  padding:10px 14px;
+  margin-bottom:16px;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 12px rgba(0,180,0,.08);
+  position:relative;
+  overflow:hidden;
+}
+.radio-screen::before{
+  content:'';
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(transparent,transparent 2px,rgba(0,0,0,.08) 2px,rgba(0,0,0,.08) 4px);
+  pointer-events:none;
+}
+.radio-freq{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;
+  color:#00ff88;
+  text-shadow:0 0 10px #00ff88,0 0 20px rgba(0,255,136,.4);
+  text-align:center;
+  letter-spacing:2px;
+  line-height:1;
+}
+.radio-station-name{
+  font-size:.7rem;
+  color:rgba(0,255,136,.6);
+  text-align:center;
+  letter-spacing:3px;
+  margin-top:4px;
+  font-style:italic;
+}
+.radio-signal{
+  display:flex;justify-content:center;gap:3px;align-items:flex-end;height:16px;margin-top:6px;
+}
+.radio-bar{
+  width:4px;border-radius:2px;
+  background:#00cc66;
+  box-shadow:0 0 4px #00ff88;
+}
+
+/* Dial */
+.radio-dial-wrap{
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.radio-dial-label{
+  color:rgba(255,200,100,.5);font-size:.6rem;letter-spacing:1px;
+  text-transform:uppercase;flex-shrink:0;
+}
+.radio-dial-track{
+  flex:1;height:6px;
+  background:rgba(0,0,0,.5);
+  border-radius:3px;
+  border:1px solid rgba(139,94,42,.4);
+  position:relative;cursor:pointer;touch-action:none;
+}
+.radio-dial-thumb{
+  position:absolute;
+  top:50%;transform:translateY(-50%);
+  width:18px;height:18px;
+  background:radial-gradient(circle at 35% 30%,#d4a017,#8b6200);
+  border-radius:50%;
+  box-shadow:0 2px 6px rgba(0,0,0,.5),0 0 8px rgba(255,180,0,.3);
+  border:1px solid rgba(255,200,50,.3);
+  cursor:grab;
+  transition:left .3s cubic-bezier(.34,1.56,.64,1);
+}
+.radio-dial-thumb:active{cursor:grabbing;}
+
+/* Buttons row */
+.radio-btns{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.radio-knob{
+  width:42px;height:42px;
+  background:radial-gradient(circle at 35% 30%,#5a3a1a,#2a1a06);
+  border-radius:50%;
+  border:2px solid rgba(139,94,42,.5);
+  box-shadow:0 4px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,200,100,.1);
+  cursor:pointer;touch-action:manipulation;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+  transition:transform .1s,box-shadow .1s;
+  position:relative;
+}
+.radio-knob::after{
+  content:'';
+  position:absolute;
+  top:6px;left:50%;transform:translateX(-50%);
+  width:2px;height:8px;
+  background:rgba(255,200,100,.4);
+  border-radius:1px;
+}
+.radio-knob:active{transform:scale(.92);box-shadow:0 2px 4px rgba(0,0,0,.5);}
+.radio-play-btn{
+  width:54px;height:54px;
+  background:radial-gradient(circle at 35% 30%,#ff6b8a,#c9184a);
+  border-radius:50%;
+  border:none;
+  box-shadow:0 4px 16px rgba(255,77,109,.4),inset 0 1px 0 rgba(255,200,200,.2);
+  cursor:pointer;touch-action:manipulation;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;
+  transition:transform .15s,box-shadow .15s;
+  color:#fff;
+}
+.radio-play-btn:active{transform:scale(.9);box-shadow:0 2px 8px rgba(255,77,109,.3);}
+
+/* Station card */
+.radio-card{
+  width:100%;max-width:380px;
+  background:linear-gradient(135deg,rgba(255,100,50,.08),rgba(255,77,109,.05));
+  border:1px solid rgba(255,179,193,.15);
+  border-radius:18px;
+  padding:18px 18px;
+  flex-shrink:0;
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity .5s,transform .5s;
+  min-height:120px;
+}
+.radio-card.show{opacity:1;transform:translateY(0);}
+.radio-card-station{
+  font-family:'Dancing Script',cursive;
+  font-size:1.1rem;
+  color:var(--gold);
+  margin-bottom:4px;
+}
+.radio-card-msg{
+  color:rgba(255,240,243,.85);
+  font-style:italic;
+  font-size:1rem;
+  line-height:1.8;
+  font-family:'Cormorant Garamond',serif;
+}
+.radio-card-emoji{
+  font-size:2rem;
+  margin-bottom:8px;
+  display:block;
+}
+
+/* Station dots */
+.radio-station-dots{
+  display:flex;gap:8px;justify-content:center;flex-shrink:0;
+}
+.r-sdot{
+  width:10px;height:10px;border-radius:50%;
+  background:rgba(255,179,193,.2);
+  border:1px solid rgba(255,179,193,.3);
+  cursor:pointer;touch-action:manipulation;
+  transition:all .25s;
+}
+.r-sdot.active{
+  background:var(--rose);
+  box-shadow:0 0 8px var(--rose);
+  border-color:var(--rose);
+}
+
+/* ══════════════════════════════════════════
    PAGE 18: KHATA (LOVE DIARY) 📖
 ══════════════════════════════════════════ */
 #p18{gap:14px;padding-bottom:40px;}
@@ -1304,6 +1518,57 @@ nav::-webkit-scrollbar{display:none;}
 
     </div><!-- /pages -->
 
+    <!-- ─── RADIO PAGE (P19) ─── -->
+    <div class="page" id="p19">
+      <div class="ptitle">Humara Radio 📻</div>
+      <div class="pdiv"><span>🎙️</span></div>
+
+      <div class="radio-wrap">
+
+        <!-- Radio Body -->
+        <div class="radio-body">
+          <div class="radio-brand">♦ Ishq FM ♦ Since 2023 ♦</div>
+
+          <!-- Speaker grille -->
+          <div class="radio-speaker" id="radioSpeaker"></div>
+
+          <!-- Green display screen -->
+          <div class="radio-screen">
+            <div class="radio-freq" id="radioFreq">91.7</div>
+            <div class="radio-station-name" id="radioStName">RADIO YAADEIN</div>
+            <div class="radio-signal" id="radioSignal"></div>
+          </div>
+
+          <!-- Dial slider -->
+          <div class="radio-dial-wrap">
+            <span class="radio-dial-label">AM</span>
+            <div class="radio-dial-track" id="radioTrack">
+              <div class="radio-dial-thumb" id="radioThumb"></div>
+            </div>
+            <span class="radio-dial-label">FM</span>
+          </div>
+
+          <!-- Buttons -->
+          <div class="radio-btns">
+            <div class="radio-knob" id="radioPrev" title="Prev">⏮</div>
+            <button class="radio-play-btn" id="radioPlayBtn">▶</button>
+            <div class="radio-knob" id="radioNext" title="Next">⏭</div>
+          </div>
+        </div>
+
+        <!-- Station indicator dots -->
+        <div class="radio-station-dots" id="radioStDots"></div>
+
+        <!-- Message card -->
+        <div class="radio-card" id="radioCard">
+          <span class="radio-card-emoji" id="radioEmoji">📻</span>
+          <div class="radio-card-station" id="radioCardSt">Radio Yaadein 91.7 FM</div>
+          <div class="radio-card-msg" id="radioCardMsg">Dial ghuma ke apni station dhoondo... 💕</div>
+        </div>
+
+      </div>
+    </div>
+
     <!-- ─── KHATA PAGE (P18) ─── -->
     <div class="page" id="p18">
       <div class="ptitle">Humara Khata 📖</div>
@@ -1347,6 +1612,7 @@ nav::-webkit-scrollbar{display:none;}
     <button class="nb2" ontouchstart="goPage(16)"><span class="ni">🌌</span>Universe</button>
     <button class="nb2" ontouchstart="goPage(17)"><span class="ni">🎂</span>Cake</button>
     <button class="nb2" ontouchstart="goPage(18)"><span class="ni">📖</span>Khata</button>
+    <button class="nb2" ontouchstart="goPage(19)"><span class="ni">📻</span>Radio</button>
   </nav>
 </div>
 
@@ -2564,9 +2830,290 @@ goPage=function(n){
   if(n===16){setTimeout(initUniverse,100);}
   if(n===17){setTimeout(initCakeCanvas,100);}
   if(n===18){setTimeout(buildKhata,80);}
+  if(n===19){
+    setTimeout(initRadio,80);
+    // Pause background song when Radio opens
+    if(audio && !audio.paused){ audio.pause(); document.getElementById('songHintTxt').textContent='♪ Paused'; }
+  } else {
+    // Resume bg song, pause radio when leaving Radio page
+    if(radioAudio && !radioAudio.paused){ radioAudio.pause(); radioPlaying=false; stopSpeakerAnim(); if(document.getElementById('radioPlayBtn')) document.getElementById('radioPlayBtn').textContent='▶'; }
+    if(audio && audio.paused && audio.src){ audio.play().catch(()=>{}); document.getElementById('songHintTxt').textContent='♪ Playing'; }
+  }
 };
 
-// Init canvases when page 12 is visited
+// ══════════════════════════════════════════════
+// 📻 HUMARA RADIO — P19
+// ══════════════════════════════════════════════
+const RADIO_STATIONS = [
+  {
+    freq:'91.7', name:'RADIO YAADEIN',
+    emoji:'🌅',
+    label:'Radio Yaadein 91.7 FM',
+    msg:'Yeh station sirf unke liye bajta hai jo pyaar mein kho jaate hain... Aur tum? Tum to hamare dil mein hamesha se ho Muskan. Har subah teri yaad ke saath shuru hoti hai. 💕',
+    color:'#ff9a3c', audio:'radio1.mp3'
+  },
+  {
+    freq:'102.3', name:'RADIO ISHQ',
+    emoji:'💓',
+    label:'Radio Ishq 102.3 FM',
+    msg:'Teen saal pehle ek awaaz ne dil ko chhu liya tha. Aaj bhi wahi awaaz sabse pyaari lagti hai. Yeh ishq nahi... yeh toh ek aadat ban gayi hai — tumhara hona. 🌹',
+    color:'#ff4d6d', audio:'radio2.mp3'
+  },
+  {
+    freq:'88.8', name:'RADIO RAAT',
+    emoji:'🌙',
+    label:'Radio Raat 88.8 FM',
+    msg:'Raat ke 2 baje bhi agar tum message karo... main wahan hoon. Neend nahi aati jab tak tum "good night" na kaho. Yeh teri baat hi alag hai — dil ko sukoon deti hai. 💌',
+    color:'#7c4dff', audio:'radio3.mp3'
+  },
+  {
+    freq:'95.5', name:'RADIO HASSI',
+    emoji:'😂',
+    label:'Radio Hassi 95.5 FM',
+    msg:'Teri woh pagal si hassi jo rok nahi paata main. Ghar mein akela bhi sochu tumhare kisi joke ko toh khud hi muskura leta hoon. Yeh duniya thodi aur khoobsoorat lagti hai tumhari wajah se. 🎉',
+    color:'#ffd700', audio:'radio4.mp3'
+  },
+  {
+    freq:'107.1', name:'RADIO HAMESHA',
+    emoji:'💍',
+    label:'Radio Hamesha 107.1 FM',
+    msg:'Yeh station sirf ek vaada bajata hai — hamesha ka. Aaj bhi, kal bhi, aur jab bhi muskil aaye — main wahan hounga. Tumhara hona hi meri sabse badi khushi hai. Hamesha. 💓',
+    color:'#00e5ff', audio:'radio5.mp3'
+  },
+  {
+    freq:'99.9', name:'RADIO DIL',
+    emoji:'🏠',
+    label:'Radio Dil 99.9 FM',
+    msg:'Kuch log ghar dhundhte hain ek jagah mein... main tumhe dhundhta hoon. Jahan tum ho, wahan chain hai. Wahan sukoon hai. Tum mera ghar ho Muskan — aaj bhi, hamesha bhi. 🌸',
+    color:'#69f0ae', audio:'radio6.mp3'
+  },
+];
+
+let radioInited = false;
+let radioActive = 0;
+let radioPlaying = false;
+let radioScanTimer = null;
+let radioScanning = false;
+let radioAnimFrame = null;
+let radioAudio = null;
+
+function initRadio() {
+  if (radioInited) return;
+  radioInited = true;
+
+  // Create dedicated radio audio element
+  radioAudio = document.createElement('audio');
+  radioAudio.loop = true;
+  radioAudio.volume = 0.7;
+  document.body.appendChild(radioAudio);
+
+  // Build speaker dots
+  const sp = document.getElementById('radioSpeaker');
+  for (let i = 0; i < 32; i++) {
+    const d = document.createElement('div');
+    d.className = 'radio-speaker-dot';
+    d.id = 'spd' + i;
+    sp.appendChild(d);
+  }
+
+  // Build signal bars
+  const sig = document.getElementById('radioSignal');
+  for (let i = 0; i < 7; i++) {
+    const b = document.createElement('div');
+    b.className = 'radio-bar';
+    b.id = 'sigbar' + i;
+    const h = [4, 8, 12, 16, 12, 8, 4][i];
+    b.style.height = h + 'px';
+    b.style.opacity = '0.3';
+    sig.appendChild(b);
+  }
+
+  // Build station dots
+  const dotsEl = document.getElementById('radioStDots');
+  RADIO_STATIONS.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'r-sdot' + (i === 0 ? ' active' : '');
+    d.ontouchstart = (e) => { e.preventDefault(); tuneToStation(i, true); };
+    d.onclick = () => tuneToStation(i, true);
+    dotsEl.appendChild(d);
+  });
+
+  // Dial drag
+  setupDial();
+
+  // Prev/Next/Play
+  document.getElementById('radioPrev').ontouchstart = (e) => { e.preventDefault(); tuneToStation((radioActive - 1 + RADIO_STATIONS.length) % RADIO_STATIONS.length, true); };
+  document.getElementById('radioPrev').onclick = () => tuneToStation((radioActive - 1 + RADIO_STATIONS.length) % RADIO_STATIONS.length, true);
+  document.getElementById('radioNext').ontouchstart = (e) => { e.preventDefault(); tuneToStation((radioActive + 1) % RADIO_STATIONS.length, true); };
+  document.getElementById('radioNext').onclick = () => tuneToStation((radioActive + 1) % RADIO_STATIONS.length, true);
+  document.getElementById('radioPlayBtn').ontouchstart = (e) => { e.preventDefault(); toggleRadioPlay(); };
+  document.getElementById('radioPlayBtn').onclick = toggleRadioPlay;
+
+  // Start with first station
+  tuneToStation(0, false);
+}
+
+function setupDial() {
+  const track = document.getElementById('radioTrack');
+  const thumb = document.getElementById('radioThumb');
+  let dragging = false;
+
+  function getPos(e) {
+    const rect = track.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    let pct = (clientX - rect.left) / rect.width;
+    return Math.max(0, Math.min(1, pct));
+  }
+
+  function updateFromPos(pct) {
+    // Snap to 6 stations evenly
+    const idx = Math.round(pct * (RADIO_STATIONS.length - 1));
+    thumb.style.left = `calc(${pct * 100}% - 9px)`;
+    if (idx !== radioActive) tuneToStation(idx, true);
+  }
+
+  track.addEventListener('touchstart', e => { dragging = true; updateFromPos(getPos(e)); }, { passive: true });
+  track.addEventListener('touchmove', e => { if (dragging) updateFromPos(getPos(e)); }, { passive: true });
+  track.addEventListener('touchend', () => { dragging = false; snapDial(); });
+  track.addEventListener('mousedown', e => { dragging = true; updateFromPos(getPos(e)); });
+  document.addEventListener('mousemove', e => { if (dragging) updateFromPos(getPos(e)); });
+  document.addEventListener('mouseup', () => { if (dragging) { dragging = false; snapDial(); } });
+}
+
+function snapDial() {
+  const pct = radioActive / (RADIO_STATIONS.length - 1);
+  document.getElementById('radioThumb').style.left = `calc(${pct * 100}% - 9px)`;
+}
+
+function tuneToStation(idx, animate) {
+  radioActive = idx;
+  const st = RADIO_STATIONS[idx];
+
+  // Update dots
+  document.querySelectorAll('.r-sdot').forEach((d, i) => d.classList.toggle('active', i === idx));
+
+  // Snap dial
+  snapDial();
+
+  // Scanning animation then reveal
+  if (animate) {
+    startScan(st);
+  } else {
+    showStation(st);
+  }
+}
+
+function startScan(finalSt) {
+  radioScanning = true;
+  radioPlaying = false;
+  document.getElementById('radioPlayBtn').textContent = '▶';
+
+  // Scramble freq display
+  let ticks = 0;
+  const freqs = ['87.4', '89.1', '93.2', '96.7', '98.0', '100.5', '104.8'];
+  const names = ['...', '~~~', '---', '●●●', '>>>'];
+  clearInterval(radioScanTimer);
+  radioScanTimer = setInterval(() => {
+    document.getElementById('radioFreq').textContent = freqs[ticks % freqs.length];
+    document.getElementById('radioStName').textContent = names[ticks % names.length];
+    document.getElementById('radioFreq').style.color = '#00aa55';
+    // Signal bars flicker
+    for (let i = 0; i < 7; i++) {
+      const b = document.getElementById('sigbar' + i);
+      if (b) b.style.opacity = Math.random() > 0.5 ? '0.8' : '0.1';
+    }
+    ticks++;
+    if (ticks > 8) {
+      clearInterval(radioScanTimer);
+      radioScanning = false;
+      showStation(finalSt);
+    }
+  }, 80);
+
+  // Hide card during scan
+  document.getElementById('radioCard').classList.remove('show');
+}
+
+function showStation(st) {
+  // Update screen
+  document.getElementById('radioFreq').textContent = st.freq;
+  document.getElementById('radioFreq').style.color = '#00ff88';
+  document.getElementById('radioStName').textContent = st.name;
+
+  // Signal bars — full
+  for (let i = 0; i < 7; i++) {
+    const b = document.getElementById('sigbar' + i);
+    if (b) b.style.opacity = '0.9';
+  }
+
+  // Load & play this station's audio
+  if (radioAudio) {
+    radioAudio.pause();
+    radioAudio.src = GITHUB_RAW + st.audio;
+    radioAudio.load();
+    radioAudio.play().catch(() => {});
+  }
+
+  // Auto play visuals
+  radioPlaying = true;
+  document.getElementById('radioPlayBtn').textContent = '⏸';
+  startSpeakerAnim(st.color);
+
+  // Show card
+  const card = document.getElementById('radioCard');
+  document.getElementById('radioEmoji').textContent = st.emoji;
+  document.getElementById('radioCardSt').textContent = st.label;
+  document.getElementById('radioCardMsg').textContent = st.msg;
+  document.getElementById('radioCardSt').style.color = st.color;
+  setTimeout(() => card.classList.add('show'), 100);
+}
+
+function toggleRadioPlay() {
+  if (radioScanning) return;
+  radioPlaying = !radioPlaying;
+  document.getElementById('radioPlayBtn').textContent = radioPlaying ? '⏸' : '▶';
+  if (radioPlaying) {
+    if (radioAudio) radioAudio.play().catch(() => {});
+    startSpeakerAnim(RADIO_STATIONS[radioActive].color);
+  } else {
+    if (radioAudio) radioAudio.pause();
+    stopSpeakerAnim();
+  }
+}
+
+let speakerTimer = null;
+function startSpeakerAnim(color) {
+  clearInterval(speakerTimer);
+  speakerTimer = setInterval(() => {
+    for (let i = 0; i < 32; i++) {
+      const d = document.getElementById('spd' + i);
+      if (!d) continue;
+      const on = Math.random() > 0.55;
+      d.classList.toggle('lit', on);
+      if (on) d.style.background = `radial-gradient(circle,${color}55,${color}22)`;
+      else d.style.background = '';
+    }
+    // Signal bars dance
+    for (let i = 0; i < 7; i++) {
+      const b = document.getElementById('sigbar' + i);
+      if (b) b.style.opacity = (0.4 + Math.random() * 0.6).toFixed(2);
+    }
+  }, 180);
+}
+
+function stopSpeakerAnim() {
+  clearInterval(speakerTimer);
+  for (let i = 0; i < 32; i++) {
+    const d = document.getElementById('spd' + i);
+    if (d) { d.classList.remove('lit'); d.style.background = ''; }
+  }
+  for (let i = 0; i < 7; i++) {
+    const b = document.getElementById('sigbar' + i);
+    if (b) b.style.opacity = '0.2';
+  }
+}
+
+// ── Init canvases when page 12 is visited
 const _origGoPage = goPage;
 
 </script>
