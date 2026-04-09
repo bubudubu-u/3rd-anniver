@@ -474,6 +474,163 @@ nav::-webkit-scrollbar{display:none;}
 .blow-btn{background:linear-gradient(135deg,var(--rose),var(--deep));border:none;border-radius:30px;padding:13px 32px;color:#fff;font-family:'Dancing Script',cursive;font-size:1.2rem;cursor:pointer;box-shadow:0 6px 24px rgba(255,77,109,.4);transition:transform .2s,box-shadow .2s;flex-shrink:0;}
 .blow-btn:active{transform:scale(.95);box-shadow:0 3px 12px rgba(255,77,109,.3);}
 .cake-step{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;}
+
+/* ══════════════════════════════════════════
+   PAGE 18: KHATA (LOVE DIARY) 📖
+══════════════════════════════════════════ */
+#p18{gap:14px;padding-bottom:40px;}
+
+/* Old paper background texture */
+.khata-wrap{
+  width:100%;max-width:520px;
+  display:flex;flex-direction:column;
+  align-items:center;gap:20px;
+  flex-shrink:0;
+}
+.khata-book{
+  width:100%;
+  background:
+    repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      rgba(139,100,50,.18) 28px
+    ),
+    linear-gradient(135deg,
+      #f5e6c8 0%,
+      #eeddb0 20%,
+      #f2e4c0 40%,
+      #e8d49a 60%,
+      #f0ddb5 80%,
+      #e6d49e 100%
+    );
+  border-radius:4px 18px 18px 4px;
+  box-shadow:
+    -6px 0 0 #b8956a,
+    -9px 0 0 #8b6914,
+    0 8px 40px rgba(0,0,0,.5),
+    inset 0 0 80px rgba(139,90,30,.08);
+  padding:24px 22px 28px 32px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(139,100,50,.35);
+}
+/* Spine lines */
+.khata-book::before{
+  content:'';
+  position:absolute;
+  left:0;top:0;bottom:0;width:24px;
+  background:linear-gradient(to right,#8b6914,#b8956a 40%,rgba(184,149,106,.3));
+  border-radius:4px 0 0 4px;
+}
+/* Aged paper corners */
+.khata-book::after{
+  content:'';
+  position:absolute;
+  bottom:0;right:0;
+  width:32px;height:32px;
+  background:linear-gradient(135deg,transparent 50%,rgba(139,90,30,.25) 50%);
+  border-radius:0 0 18px 0;
+}
+/* Faint watermark */
+.khata-watermark{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-size:8rem;
+  opacity:.035;
+  pointer-events:none;
+  line-height:1;
+}
+.khata-header{
+  font-family:'Dancing Script',cursive;
+  font-size:1.6rem;
+  color:#5c3a00;
+  text-align:center;
+  margin-bottom:6px;
+  padding-bottom:10px;
+  border-bottom:2px solid rgba(139,100,50,.3);
+  position:relative;z-index:1;
+  text-shadow:1px 1px 2px rgba(139,90,30,.2);
+}
+.khata-date-line{
+  color:rgba(92,58,0,.5);
+  font-size:.75rem;
+  font-style:italic;
+  text-align:right;
+  letter-spacing:1px;
+  margin-bottom:14px;
+  position:relative;z-index:1;
+}
+/* Typing area */
+.khata-text-area{
+  min-height:160px;
+  position:relative;z-index:1;
+}
+.khata-typed{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;
+  line-height:28px; /* matches ruled lines */
+  color:#3b2200;
+  white-space:pre-wrap;
+  word-break:break-word;
+  font-style:italic;
+  letter-spacing:.3px;
+}
+/* blinking cursor */
+.khata-cursor{
+  display:inline-block;
+  width:2px;height:1.1em;
+  background:#8b4513;
+  vertical-align:middle;
+  margin-left:1px;
+  animation:blink .8s step-end infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.khata-signature{
+  font-family:'Dancing Script',cursive;
+  font-size:1.3rem;
+  color:#7a4a00;
+  text-align:right;
+  margin-top:18px;
+  padding-top:10px;
+  border-top:1px dashed rgba(139,100,50,.25);
+  position:relative;z-index:1;
+}
+/* Entry selector tabs */
+.khata-tabs{
+  display:flex;gap:8px;flex-wrap:wrap;
+  justify-content:center;
+  width:100%;max-width:520px;
+  flex-shrink:0;
+}
+.khata-tab{
+  background:rgba(240,220,170,.12);
+  border:1px solid rgba(255,179,193,.2);
+  border-radius:20px;
+  padding:7px 16px;
+  color:rgba(255,230,180,.7);
+  font-size:.78rem;
+  cursor:pointer;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  transition:all .2s;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.khata-tab.active,.khata-tab:active{
+  background:rgba(240,200,120,.25);
+  border-color:rgba(255,215,100,.5);
+  color:#ffd97d;
+  box-shadow:0 0 12px rgba(255,200,80,.15);
+}
+/* Page flip hint */
+.khata-hint{
+  color:rgba(255,179,193,.35);
+  font-size:.72rem;
+  font-style:italic;
+  text-align:center;
+  flex-shrink:0;
+}
 </style>
 </head>
 <body>
@@ -1145,7 +1302,30 @@ nav::-webkit-scrollbar{display:none;}
       </div>
     </div>
 
-  </div><!-- /pages -->
+    </div><!-- /pages -->
+
+    <!-- ─── KHATA PAGE (P18) ─── -->
+    <div class="page" id="p18">
+      <div class="ptitle">Humara Khata 📖</div>
+      <div class="pdiv"><span>🖋️</span></div>
+
+      <!-- Entry tabs -->
+      <div class="khata-tabs" id="khataTabs"></div>
+
+      <!-- The old paper book -->
+      <div class="khata-wrap">
+        <div class="khata-book" id="khataBook">
+          <div class="khata-watermark">💕</div>
+          <div class="khata-header" id="khataTitle">Humara Pehla Din 🌅</div>
+          <div class="khata-date-line" id="khataDate">— April 17, 2023 —</div>
+          <div class="khata-text-area">
+            <span class="khata-typed" id="khataTyped"></span><span class="khata-cursor" id="khataCursor"></span>
+          </div>
+          <div class="khata-signature" id="khataSign">— Tumhara Ashutosh 💓</div>
+        </div>
+        <div class="khata-hint">Entries chunne ke liye upar tap karo 📜</div>
+      </div>
+    </div>
 
   <!-- BOTTOM NAV -->
   <nav id="mainnav">
@@ -1166,6 +1346,7 @@ nav::-webkit-scrollbar{display:none;}
     <button class="nb2" ontouchstart="goPage(15)"><span class="ni">✨</span>Sitare</button>
     <button class="nb2" ontouchstart="goPage(16)"><span class="ni">🌌</span>Universe</button>
     <button class="nb2" ontouchstart="goPage(17)"><span class="ni">🎂</span>Cake</button>
+    <button class="nb2" ontouchstart="goPage(18)"><span class="ni">📖</span>Khata</button>
   </nav>
 </div>
 
@@ -1277,9 +1458,9 @@ function unlock(){
 let lastNav=0, currentPage=1;
 function goPage(n){
   const now=Date.now();if(now-lastNav<280)return;lastNav=now;currentPage=n;
-  document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i+1===n));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('p'+n);if(pg){pg.classList.add('active');pg.scrollTop=0;}
   document.querySelectorAll('.nb2').forEach((b,i)=>b.classList.toggle('active',i+1===n));
-  const pg=document.getElementById('p'+n);if(pg)pg.scrollTop=0;
   updateArrows(n);
   if(n===12){setTimeout(()=>{initSignCanvas('A');initSignCanvas('M');},100);}
 }
@@ -1436,7 +1617,7 @@ function closePicModal(){document.getElementById('picModal').classList.remove('s
 // 💞 MEMORIES
 // ══════════════════════════════════════════════
 function openMemory(e,filename,title,caption){
-  e.stopPropagation();
+  if(e && typeof e.stopPropagation==='function') e.stopPropagation();
   const modal=document.getElementById('memModal'),img=document.getElementById('memModalImg'),loading=document.getElementById('memLoading'),captionEl=document.getElementById('memCaption');
   img.style.display='none';loading.style.display='block';loading.textContent='Loading... 💓';captionEl.textContent='';modal.classList.add('show');
   const url=GITHUB_RAW+filename;
@@ -1449,13 +1630,13 @@ function closeMemModal(){
   document.getElementById('memLoading').textContent='Loading... 💓';document.getElementById('memLoading').style.display='block';
   document.getElementById('memModalImg').style.display='none';document.getElementById('memModalImg').src='';
 }
-function stopProp(e){e.stopPropagation();}
+function stopProp(e){if(e && typeof e.stopPropagation==='function') e.stopPropagation();}
 
 // ══════════════════════════════════════════════
 // 💥 BURST
 // ══════════════════════════════════════════════
 function burst(e){
-  e.stopPropagation();
+  if(e && typeof e.stopPropagation==='function') e.stopPropagation();
   const em=['💕','💗','💓','💖','❤️','💝'];
   const cx=e.touches?e.touches[0].clientX:e.clientX;
   const cy=e.touches?e.touches[0].clientY:e.clientY;
@@ -1481,7 +1662,7 @@ const gdata=[
 ];
 let lastGift=0;
 function openGift(e,el,idx){
-  e.stopPropagation();const now=Date.now();if(now-lastGift<400)return;lastGift=now;
+  if(e && typeof e.stopPropagation==='function') e.stopPropagation();const now=Date.now();if(now-lastGift<400)return;lastGift=now;
   if(el.classList.contains('opened'))return;el.classList.add('opened');
   const d=gdata[idx];document.getElementById('gme').textContent=d.e;document.getElementById('gmt').textContent=d.t;document.getElementById('gmm').textContent=d.m;
   document.getElementById('gModal').classList.add('show');confettiBurst();burst({clientX:window.innerWidth/2,clientY:window.innerHeight/2});
@@ -2250,6 +2431,129 @@ function drawScallop(ctx, x, y, w, color, opacity) {
   ctx.restore();
 }
 
+// ══════════════════════════════════════════════
+// 📖 KHATA — LOVE DIARY (P18)
+// ══════════════════════════════════════════════
+const KHATA_ENTRIES = [
+  {
+    tab:'🌅 Pehla Din',
+    title:'Humara Pehla Din 🌅',
+    date:'17 April, 2023',
+    text:`Aaj se ek naya safar shuru hua.\n\nNervous tha main — tumse baat karte hue haath kaanp rahe the thoda. Aur tum? Tum muskura rahi thi, woh wali muskaan jo abhi bhi mujhe neend nahi lene deti.\n\nUsi pal jaana tha — yeh kuch khas hai. Kuch aise jo baar baar nahi milta.\n\nThanks for saying yes. 💕`,
+    sign:'— Tumhara Ashutosh 💓'
+  },
+  {
+    tab:'💬 Pehli Baat',
+    title:'Jab Pehli Baar Baat Ki 💬',
+    date:'Shuruwaat ke din...',
+    text:`Yaad hai woh pehla message?\n\nMain baar baar type karta raha, delete karta raha — darr tha ki kya lagega tumhe. Phir ek dum se send kar diya.\n\nAur tumne reply kiya.\n\nUs ek reply ne duniya badal di meri. Uss raat neend nahi aayi — bas phone haath mein pakda raha aur muskurata raha.\n\nKaash woh screenshot aaj bhi hota paas. 🌸`,
+    sign:'— Tumhara diwana 💌'
+  },
+  {
+    tab:'🌧️ Mushkil Waqt',
+    title:'Jab Dono Ne Roke Aansu 🌧️',
+    date:'Beech ke woh lamhe...',
+    text:`Kuch din aisi aate hain jab sab theek nahi lagta.\n\nHum ladein, roothe, chup rahe — aur phir bhi ek doosre ke paas laut aaye.\n\nYahi hai na pyaar? Chhodna nahi, chahe kitna bhi takleef ho. Samajhna, maafi maangna, aur phir se shuru karna ek saath.\n\nMain khush hoon ki hum dono ne himmat nahi haari.\n\nTumhara hona hi meri strength hai. 💪`,
+    sign:'— Hamesha tumhara 🤍'
+  },
+  {
+    tab:'✨ Khwaab',
+    title:'Humara Aage Ka Khwaab ✨',
+    date:'Aaj bhi, aur kal bhi...',
+    text:`Akela nahi sochta main aage ka. Sochta hoon hum dono ke baare mein.\n\nEk ghar ho humara. Chhota sa, warm — jahan subah ki chai saath ho. Tumhari hassi ghar mein gunjti rahe.\n\nSaath safar karein — naye sheher, naye raaste, naye yaadein banate hue.\n\nAur raat ko, thake hue, ek doosre ke paas laut ke aayein — bina kuch kahe, bas saath hone se chain mile.\n\nYahi khwaab hai mera. Aur main chahta hoon tum isme ho — hamesha. 🌙`,
+    sign:'— Tumhara future 💍'
+  },
+  {
+    tab:'💓 3 Saal',
+    title:'Teen Saal Ka Shukriya 💓',
+    date:'17 April, 2026',
+    text:`Teen saal.\n\n1095 din.\n\nAur har ek din tum ne mujhe yaad dilaya ki main kitna lucky hoon.\n\nTumhari woh baat jo seedhi dil tak pahunchti hai. Tumhara gussa jo bhi pyaara lagta hai. Tumhari parwah jo kabhi khatam nahi hoti.\n\nShukriya — is safar ka, is pyaar ka, is bharose ka.\n\nAur yeh sirf shuruaat hai. Abhi bahut lambi zindagi hai — saath chalenge, saath hansenge, saath roenge.\n\nTum mere ho. Main tumhara hoon. Bas yahi kaafi hai. 💕`,
+    sign:'— Tumhara Ashutosh, hamesha 💓'
+  }
+];
+
+let khataTyping = null;
+let khataActive = 0;
+let khataInited = false;
+
+function buildKhata() {
+  if (khataInited) return;
+  khataInited = true;
+
+  const tabsEl = document.getElementById('khataTabs');
+  KHATA_ENTRIES.forEach((entry, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'khata-tab' + (i === 0 ? ' active' : '');
+    btn.textContent = entry.tab;
+    btn.ontouchstart = (e) => { e.preventDefault(); selectKhata(i); };
+    btn.onclick = () => selectKhata(i);
+    tabsEl.appendChild(btn);
+  });
+
+  // Start first entry
+  selectKhata(0);
+}
+
+function selectKhata(idx) {
+  if (khataTyping) { clearTimeout(khataTyping); khataTyping = null; }
+
+  khataActive = idx;
+  const entry = KHATA_ENTRIES[idx];
+
+  // Update tabs
+  document.querySelectorAll('.khata-tab').forEach((t, i) =>
+    t.classList.toggle('active', i === idx)
+  );
+
+  // Update header & meta instantly
+  document.getElementById('khataTitle').textContent = entry.title;
+  document.getElementById('khataDate').textContent = '— ' + entry.date + ' —';
+  document.getElementById('khataSign').textContent = entry.sign;
+  document.getElementById('khataSign').style.opacity = '0';
+
+  // Reset typed text
+  const typedEl = document.getElementById('khataTyped');
+  typedEl.textContent = '';
+
+  // Page flip feel — slight opacity dip
+  const book = document.getElementById('khataBook');
+  book.style.transition = 'opacity .15s';
+  book.style.opacity = '.6';
+  setTimeout(() => { book.style.opacity = '1'; }, 160);
+
+  // Start typing after brief pause
+  setTimeout(() => typeKhata(entry.text, 0, idx), 250);
+}
+
+function typeKhata(text, pos, forIdx) {
+  if (forIdx !== khataActive) return; // stale, stop
+  const typedEl = document.getElementById('khataTyped');
+
+  if (pos < text.length) {
+    typedEl.textContent = text.slice(0, pos + 1);
+
+    // Typing speed: faster for spaces/newlines, normal for chars
+    const ch = text[pos];
+    const delay = ch === '\n' ? 60 :
+                  ch === ' ' ? 28 :
+                  ch === ',' || ch === '.' ? 90 :
+                  35 + Math.random() * 25;
+
+    khataTyping = setTimeout(() => typeKhata(text, pos + 1, forIdx), delay);
+  } else {
+    // Done typing — show signature
+    const signEl = document.getElementById('khataSign');
+    signEl.style.transition = 'opacity .8s';
+    signEl.style.opacity = '1';
+    // Hide cursor blinking when done (but keep it visible)
+    document.getElementById('khataCursor').style.opacity = '0';
+    setTimeout(() => {
+      document.getElementById('khataCursor').style.opacity = '1';
+      document.getElementById('khataCursor').style.animation = 'blink .8s step-end infinite';
+    }, 500);
+  }
+}
+
 // ── Init cake page ──
 const _origGoPage2=goPage;
 goPage=function(n){
@@ -2259,6 +2563,7 @@ goPage=function(n){
   if(n===15){setTimeout(initNightSky,100);}
   if(n===16){setTimeout(initUniverse,100);}
   if(n===17){setTimeout(initCakeCanvas,100);}
+  if(n===18){setTimeout(buildKhata,80);}
 };
 
 // Init canvases when page 12 is visited
