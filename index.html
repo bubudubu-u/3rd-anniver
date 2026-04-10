@@ -14,7 +14,11 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;width:100%;overflow:hidden;background:var(--dark);font-family:'Cormorant Garamond',serif;}
 
-/* ─── LOCK SCREEN ─── */
+/* ── SHAYARI CATEGORY BUTTONS ── */
+.shayari-cat{background:rgba(255,255,255,.04);border:1px solid rgba(255,179,193,.2);border-radius:20px;padding:6px 16px;color:rgba(255,179,193,.6);font-size:.78rem;cursor:pointer;font-family:'Cormorant Garamond',serif;font-style:italic;transition:all .2s;touch-action:manipulation;}
+.shayari-cat.active,.shayari-cat:active{background:rgba(255,77,109,.2);border-color:var(--rose);color:#fff;}
+
+
 #lockScreen{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% 30%,#3d0020,#1a0010 55%,#0a0005);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;overflow:hidden;}
 .lk-float{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
 .lk-h{position:absolute;opacity:.12;animation:lfloat 7s ease-in-out infinite;}
@@ -887,6 +891,13 @@ nav::-webkit-scrollbar{display:none;}
     <div class="sh-dot"></div>
     <span id="songHintTxt">♪ Playing</span>
   </div>
+  <!-- Volume Slider -->
+  <div id="volSlider" style="display:none;position:fixed;bottom:65px;right:8px;z-index:90;background:rgba(13,0,8,.92);border:1px solid rgba(255,77,109,.3);border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(10px);">
+    <span style="font-size:.75rem;color:rgba(255,179,193,.7);">🔈</span>
+    <input type="range" min="0" max="1" step="0.05" value="0.45" oninput="setSongVolume(this.value)"
+      style="width:80px;accent-color:#ff4d6d;cursor:pointer;" onclick="event.stopPropagation()">
+    <span style="font-size:.75rem;color:rgba(255,179,193,.7);">🔊</span>
+  </div>
 
   <div class="pages">
 
@@ -1592,6 +1603,43 @@ nav::-webkit-scrollbar{display:none;}
       </div>
     </div>
 
+    <!-- P20 SHAYARI -->
+    <div class="page" id="p20">
+      <div class="ptitle">🪷 Shayari Corner</div>
+      <div class="pdiv"><span style="color:var(--blush);font-size:.8rem;letter-spacing:2px;">Dil Ki Baatein</span></div>
+
+      <!-- Current Shayari Card -->
+      <div id="shayariCard" style="background:linear-gradient(135deg,rgba(255,77,109,.1),rgba(157,78,221,.08));border:1px solid rgba(255,179,193,.25);border-radius:22px;padding:30px 24px;max-width:500px;width:100%;text-align:center;position:relative;overflow:hidden;flex-shrink:0;">
+        <div style="position:absolute;top:10px;left:16px;font-size:3.5rem;opacity:.08;font-family:serif;">❝</div>
+        <div style="position:absolute;bottom:10px;right:16px;font-size:3.5rem;opacity:.08;font-family:serif;transform:rotate(180deg);">❝</div>
+        <div id="shayariEmoji" style="font-size:2.5rem;margin-bottom:14px;">🌹</div>
+        <div id="shayariText" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.8vw,1.2rem);color:rgba(255,240,243,.92);font-style:italic;line-height:1.9;letter-spacing:.3px;"></div>
+        <div id="shayariAuthor" style="margin-top:16px;font-family:'Dancing Script',cursive;font-size:1rem;color:var(--gold);opacity:.8;">— Tumhara Ashutosh 💓</div>
+      </div>
+
+      <!-- Buttons -->
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:500px;width:100%;flex-shrink:0;">
+        <button ontouchstart="newShayari()" onclick="newShayari()" style="background:linear-gradient(135deg,var(--rose),var(--deep));border:none;border-radius:30px;padding:12px 28px;color:#fff;font-family:'Cormorant Garamond',serif;font-size:1rem;cursor:pointer;letter-spacing:1px;box-shadow:0 4px 20px rgba(255,77,109,.35);touch-action:manipulation;">
+          ✨ Nayi Shayari
+        </button>
+        <button ontouchstart="copyShayari()" onclick="copyShayari()" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,179,193,.3);border-radius:30px;padding:12px 22px;color:var(--blush);font-family:'Cormorant Garamond',serif;font-size:1rem;cursor:pointer;touch-action:manipulation;">
+          📋 Copy Karo
+        </button>
+      </div>
+
+      <!-- Category Filters -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:500px;width:100%;flex-shrink:0;">
+        <button class="shayari-cat active" data-cat="all" ontouchstart="filterShayari('all',this)" onclick="filterShayari('all',this)">Sab 💓</button>
+        <button class="shayari-cat" data-cat="pyaar" ontouchstart="filterShayari('pyaar',this)" onclick="filterShayari('pyaar',this)">Pyaar 🌹</button>
+        <button class="shayari-cat" data-cat="yaad" ontouchstart="filterShayari('yaad',this)" onclick="filterShayari('yaad',this)">Yaadein ✨</button>
+        <button class="shayari-cat" data-cat="intezaar" ontouchstart="filterShayari('intezaar',this)" onclick="filterShayari('intezaar',this)">Intezaar 🌙</button>
+        <button class="shayari-cat" data-cat="khushi" ontouchstart="filterShayari('khushi',this)" onclick="filterShayari('khushi',this)">Khushi 😊</button>
+      </div>
+
+      <!-- Copy toast -->
+      <div id="copyToast" style="position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(16,185,129,.9);color:#fff;padding:8px 20px;border-radius:20px;font-size:.85rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:500;">Copied! 💌</div>
+    </div>
+
   <!-- BOTTOM NAV -->
   <nav id="mainnav">
     <button class="nb2 active" ontouchstart="goPage(1)"><span class="ni">💓</span>Home</button>
@@ -1613,6 +1661,7 @@ nav::-webkit-scrollbar{display:none;}
     <button class="nb2" ontouchstart="goPage(17)"><span class="ni">🎂</span>Cake</button>
     <button class="nb2" ontouchstart="goPage(18)"><span class="ni">📖</span>Khata</button>
     <button class="nb2" ontouchstart="goPage(19)"><span class="ni">📻</span>Radio</button>
+    <button class="nb2" ontouchstart="goPage(20)"><span class="ni">🪷</span>Shayari</button>
   </nav>
 </div>
 
@@ -1688,13 +1737,25 @@ function checkCode(){
 // 🎵 SONG
 // ══════════════════════════════════════════════
 const audio=document.getElementById('bgSong');
+let userPausedSong = false; // 🔧 FIX: track if user manually paused
 function loadSongFromGitHub(){audio.src=GITHUB_RAW+SONG_FILE;audio.volume=0.45;audio.load();}
 loadSongFromGitHub();
 function playSong(){audio.play().then(()=>{document.getElementById('songHint').classList.add('show');}).catch(()=>{});}
 function toggleSong(){
-  if(audio.paused){audio.play();document.getElementById('songHintTxt').textContent='♪ Playing';}
-  else{audio.pause();document.getElementById('songHintTxt').textContent='♪ Paused';}
+  if(audio.paused){
+    userPausedSong=false; // user chose to play
+    audio.play();
+    document.getElementById('songHintTxt').textContent='♪ Playing';
+    document.getElementById('songHint').style.opacity='1';
+  } else {
+    userPausedSong=true; // user chose to pause
+    audio.pause();
+    document.getElementById('songHintTxt').textContent='♪ Paused';
+    document.getElementById('songHint').style.opacity='0.6';
+  }
 }
+// Volume control
+function setSongVolume(v){audio.volume=v;}
 
 // ══════════════════════════════════════════════
 // 🔓 UNLOCK
@@ -2830,14 +2891,16 @@ goPage=function(n){
   if(n===16){setTimeout(initUniverse,100);}
   if(n===17){setTimeout(initCakeCanvas,100);}
   if(n===18){setTimeout(buildKhata,80);}
+  if(n===20){setTimeout(initShayari,80);}
   if(n===19){
     setTimeout(initRadio,80);
-    // Pause background song when Radio opens
-    if(audio && !audio.paused){ audio.pause(); document.getElementById('songHintTxt').textContent='♪ Paused'; }
+    // Pause background song when Radio opens (system pause, not user pause)
+    if(audio && !audio.paused){ audio.pause(); document.getElementById('songHintTxt').textContent='♪ Paused'; document.getElementById('songHint').style.opacity='0.6'; }
   } else {
     // Resume bg song, pause radio when leaving Radio page
     if(radioAudio && !radioAudio.paused){ radioAudio.pause(); radioPlaying=false; stopSpeakerAnim(); if(document.getElementById('radioPlayBtn')) document.getElementById('radioPlayBtn').textContent='▶'; }
-    if(audio && audio.paused && audio.src){ audio.play().catch(()=>{}); document.getElementById('songHintTxt').textContent='♪ Playing'; }
+    // 🔧 FIX: Only auto-resume if user did NOT manually pause the song
+    if(audio && audio.paused && audio.src && !userPausedSong){ audio.play().catch(()=>{}); document.getElementById('songHintTxt').textContent='♪ Playing'; document.getElementById('songHint').style.opacity='1'; }
   }
 };
 
@@ -2903,9 +2966,15 @@ function initRadio() {
 
   // Create dedicated radio audio element
   radioAudio = document.createElement('audio');
-  radioAudio.loop = true;
+  radioAudio.loop = false; // 🔧 FIX: loop band karo taaki ended event fire ho
   radioAudio.volume = 0.7;
   document.body.appendChild(radioAudio);
+
+  // 🔧 AUTO NEXT: Gana khatam hote hi agla station
+  radioAudio.addEventListener('ended', () => {
+    const next = (radioActive + 1) % RADIO_STATIONS.length;
+    tuneToStation(next, true);
+  });
 
   // Build speaker dots
   const sp = document.getElementById('radioSpeaker');
@@ -3113,8 +3182,92 @@ function stopSpeakerAnim() {
   }
 }
 
-// ── Init canvases when page 12 is visited
-const _origGoPage = goPage;
+// ══════════════════════════════════════════════
+// 🪷 SHAYARI — P20
+// ══════════════════════════════════════════════
+const SHAYARI = [
+  {cat:'pyaar', emoji:'🌹', text:'Tum mile to laga jaise,\nKhwaab mein rang aa gaye.\nIs dil ki khali kitab mein,\nTumhare naam ke baad kuch na likha.'},
+  {cat:'pyaar', emoji:'💓', text:'Tumhara naam lene se pehle,\nDil ki dhadkan ruk jaati hai.\nKyunki yeh jaanta hai —\nKoi cheez itni khoobsoorat hoti hai,\nUsski aahat bhi khaas hoti hai.'},
+  {cat:'yaad', emoji:'✨', text:'Teri yaad itni gehra aati hai,\nJaise barish ki pehli boond.\nMitti mein samaa jaati hai,\nAur khushboo chhor jaati hai.'},
+  {cat:'yaad', emoji:'🌸', text:'Woh lamhe jo tumhare saath bitate hain,\nGhadi ki suiyaan ruk jaati hain.\nAur jo pal tumhare bin bitate hain,\nWoh ek bhi nahi katata.'},
+  {cat:'intezaar', emoji:'🌙', text:'Raat ke taaron se poochha maine,\n"Kab milenge hum dobara?"\nWoh muskuraye aur bole —\n"Jab tak tum intezaar karo,\nHum raushni ban ke saath rahenge."'},
+  {cat:'intezaar', emoji:'💫', text:'Teri raah mein khada rehna bhi,\nKuch alag hi sukoon deta hai.\nJaise musafir ko pata ho,\nManzil door nahi hai.'},
+  {cat:'khushi', emoji:'😊', text:'Teri ek muskaan par,\nKitne hi gam bhool jaata hoon.\nLagta hai duniya ki sari\nDaulat haath mein aa gayi.'},
+  {cat:'khushi', emoji:'🎉', text:'Jab tum hasati ho,\nToh lagta hai barsaat ho gayi.\nMere sookhe dil ke aangan mein,\nPhool hi phool khil gaye.'},
+  {cat:'pyaar', emoji:'💍', text:'Teen saal ho gaye,\nAur har din nayi wajah milti hai,\nTumse pyaar karne ki.\nYeh silsila khatam na ho —\nYeh dua hai meri.'},
+  {cat:'yaad', emoji:'🎵', text:'Woh gaana jo tum gaate the,\nAbhi bhi kaanon mein gunjta hai.\nAur aankhein band kar ke sunoon,\nToh lagta hai tum paas ho.'},
+  {cat:'intezaar', emoji:'⌛', text:'Door hoke bhi paas lagte ho,\nJab teri photos dekhta hoon.\nHaath nahi pahunga tumtak,\nPar dil hamesha tumhara hai.'},
+  {cat:'khushi', emoji:'🌈', text:'Tumhare saath ek bhi pal,\nKahan chhot tha kabhi?\nHar pal ek khaas tohfa tha,\nJise tune mujhe diya.'},
+];
+
+let shayariCat = 'all';
+let shayariFiltered = [...SHAYARI];
+let shayariIdx = 0;
+
+function filterShayari(cat, btn) {
+  shayariCat = cat;
+  document.querySelectorAll('.shayari-cat').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  shayariFiltered = cat === 'all' ? [...SHAYARI] : SHAYARI.filter(s => s.cat === cat);
+  shayariIdx = 0;
+  showShayari(0);
+}
+
+function showShayari(idx) {
+  const s = shayariFiltered[idx];
+  if (!s) return;
+  const card = document.getElementById('shayariCard');
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(10px)';
+  setTimeout(() => {
+    document.getElementById('shayariEmoji').textContent = s.emoji;
+    document.getElementById('shayariText').textContent = s.text;
+    card.style.transition = 'opacity .4s, transform .4s';
+    card.style.opacity = '1';
+    card.style.transform = 'translateY(0)';
+  }, 200);
+}
+
+function newShayari() {
+  shayariIdx = (shayariIdx + 1) % shayariFiltered.length;
+  showShayari(shayariIdx);
+  burst({clientX: window.innerWidth/2, clientY: window.innerHeight/3});
+}
+
+function copyShayari() {
+  const s = shayariFiltered[shayariIdx];
+  const text = s.text + '\n\n— Tumhara Ashutosh 💓\n#3YearsOfUs';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showCopyToast()).catch(() => showCopyToast());
+  } else { showCopyToast(); }
+}
+
+function showCopyToast() {
+  const t = document.getElementById('copyToast');
+  t.style.opacity = '1';
+  setTimeout(() => t.style.opacity = '0', 2000);
+}
+
+// Init shayari page on first visit
+let shayariInited = false;
+function initShayari() {
+  if (shayariInited) return;
+  shayariInited = true;
+  shayariFiltered = [...SHAYARI];
+  shayariIdx = Math.floor(Math.random() * SHAYARI.length);
+  showShayari(shayariIdx);
+}
+
+// ══════════════════════════════════════════════
+// 🔊 VOLUME SLIDER — long press on song hint
+// ══════════════════════════════════════════════
+let volVisible = false;
+let volTimer = null;
+const songHintEl = document.getElementById('songHint');
+songHintEl.addEventListener('touchstart', () => { volTimer = setTimeout(() => { volVisible = !volVisible; document.getElementById('volSlider').style.display = volVisible ? 'flex' : 'none'; }, 600); });
+songHintEl.addEventListener('touchend', () => clearTimeout(volTimer));
+
+
 
 </script>
 </body>
