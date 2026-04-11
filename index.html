@@ -2135,7 +2135,7 @@ function confirmSign(id) {
   const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
   const hasDrawing = Array.from(data).some((v,i) => i % 4 === 3 && v > 0);
   if (!hasDrawing) {
-    alert(id === 'A' ? 'Ashutosh pehle sign karo! ✍️' : 'Muskan pehle sign karo! ✍️');
+    alert(id === 'A' ? 'Ashutosh 👑 pehle sign karo! ✍️' : 'Muskan bubu pehle sign karo! ✍️');
     return;
   }
   signedState[id] = true;
@@ -2167,24 +2167,24 @@ function showFinalAgreement() {
 // Questions for MUSKAN (about Ashu)
 const muskanQuestions = [
   {q:"Mera favorite color kya hai?",opts:["Blue 💙","Red ❤️","Black 🖤","Green 💚"],ans:2,info:"Haan! Black — bilkul tumhara rang 🖤"},
-  {q:"Main kaun sa khana sabse zyada pasand karta hoon?",opts:["Pizza 🍕","Biryani 🍛","Momos 🥟","Burger 🍔"],ans:2,info:"Biryani 🍛 — aur tum jaanti thi na! 😄"},
+  {q:"Main kaun sa khana sabse zyada pasand karta hoon?",opts:["Pizza 🍕","Biryani 🍛","Momos 🥟","Burger 🍔"],ans:1,info:"Biryani 🍛 — aur tum jaanti thi na! 😄"},
   {q:"Mujhe raat ko kab neend aati hai?",opts:["9 baje","11 baje","1 baje ke baad","Subah 3 baje"],ans:2,info:"Haan, raat ko jaagna meri aadat hai 🌙"},
   {q:"Mera sabse bada sapna kya hai?",opts:["Ek bada ghar","Apna business","Tumhare saath zindagi","Foreign trip"],ans:2,info:"Tumhare saath ek pyaari si zindagi — yahi mera sapna hai 💕"},
-  {q:"Main gusse mein kya karta hoon?",opts:["Chup ho jaata hoon","Chillaata hoon","Bahar jaata hoon","Gana sunne lagta hoon"],ans:0,info:"Chup ho jaata hoon — aur tum samajh jaati ho na 🥺"},
+  {q:"Main gusse mein kya karta hoon?",opts:["Chup ho jaata hoon","Chillaata hoon","Bahar jaata hoon","Gana sunne lagta hoon"],ans:0 & 4,info:"Chup ho jaata hoon — aur tum samajh jaati ho na 🥺"},
   {q:"Mera favorite time of day kya hai?",opts:["Subah","Dopahar","Shaam","Raat"],ans:3,info:"Raat — jab hum baat karte hain 💫"},
   {q:"Main kab sabse zyada khush hota hoon?",opts:["Jab achha khana mile","Jab tum smile karo","Jab chutti mile","Jab movie aaye"],ans:1,info:"Tumhari ek smile — bas wohi kaafi hai 😊"},
-  {q:"Mujhe kaun sa dil se dara lagta hai?",opts:["Heights","Darkness","Tumhara gussa","Keeday"],ans:2,info:"Sachchi baat? Tumhara gussa sabse zyada 🥺"},
-  {q:"Main pehli baar tumse milne se pehle kaisa feel kar raha tha?",opts:["Excited","Nervous","Cool","Darr"],ans:1,info:"Bahut nervous tha — dil tez dhadak raha tha 💓"},
+  {q:"Mujhe kaun sa cheez se dar lagta hai?",opts:["Heights","Darkness","Tumhara gussa","Keeday"],ans:2,info:"Sachchi baat? Tumhara gussa sabse zyada 🥺"},
+  {q:"Main pehli baar tumse milne se pehle kaisa feel kar raha tha?",opts:["Excited","Nervous","Cool","Darr"],ans:0,info:"Bahut excited tha — dil ko sukun mil raha tha 💓"},
   {q:"Agar main ek cheez forever rakh sakta toh kya rakhta?",opts:["Paisa","Yaadein","Tumhe","Sab kuch"],ans:2,info:"Tumhe — aur kuch nahi chahiye 💗"}
 ];
 
 // Questions for ASHU (about Muskan)
 const ashuQuestions = [
   {q:"Muskan ka favorite color kya hai?",opts:["Pink 🩷","Purple 💜","Yellow 💛","Red ❤️"],ans:0,info:"Haan! Pink — bilkul unki tarah 🩷"},
-  {q:"Muskan ko kaunsa khana sabse zyada pasand hai?",opts:["Pizza 🍕","Maggi 🍜","Ice cream 🍦","Rajma chawal 🍛"],ans:1,info:"Maggi — specially raat ko late night 😄"},
-  {q:"Muskan sabse zyada kab gusse mein hoti hai?",opts:["Jab ignore karo","Jab bhook lage","Jab plan cancel ho","Jab neend aaye"],ans:0,info:"Ignore karna — yahi sabse bura lagta hai unhe 🥺"},
+  {q:"Muskan ko kaunsa khana sabse zyada pasand hai?",opts:["Pizza 🍕","Maggi 🍜","Ice cream 🍦","Pani Puri"],ans:3,info:"Pani Puri — specially raat ko late night 😄"},
+  {q:"Muskan sabse zyada kab gusse mein hoti hai?",opts:["Jab ignore karo","Jab bhook lage","Jab plan cancel ho","Jab neend aaye"],ans:3,info:"Jab Plan Cancel Ho— yahi sabse bura lagta hai unhe 🥺"},
   {q:"Muskan ka sabse bada sapna kya hai?",opts:["Ek pyaari family","Ek successful career","Foreign trip","Tumhare saath zindagi"],ans:3,info:"Tumhare saath ek khoobsurat future — yahi unka sapna hai 💕"},
-  {q:"Muskan gusse mein kya karti hai?",opts:["Chup ho jaati hai","Ro deti hai","Block kar deti hai","Bahar nikal jaati hai"],ans:0,info:"Chup ho jaati hai — aur phir andar hi andar dard sahti hai 🥺"},
+  {q:"Muskan gusse mein kya karti hai?",opts:["Chup ho jaati hai","Ro deti hai","Block kar deti hai","Bahar nikal jaati hai"],ans:2,info:" —Block kr hai andar hi andar dard Gali Deti  hai 🥺"},
   {q:"Muskan ka favorite time of day kya hai?",opts:["Subah","Raat","Shaam","Dopahar"],ans:1,info:"Raat — jab tumse baat hoti hai 💫"},
   {q:"Muskan kab sabse zyada khush hoti hai?",opts:["Jab achha khana mile","Jab tum unhe surprise do","Jab chutti ho","Jab shopping karo"],ans:1,info:"Teri choti choti surprises — wahi unke liye duniya hain 😊"},
   {q:"Muskan ko kaunsi cheez sabse zyada pasand nahi?",opts:["Jhooth","Late replies","Broken promises","Teeno"],ans:3,info:"Jhooth, late replies aur broken promises — teeno se nafrat hai unhe 💔"},
@@ -2511,8 +2511,8 @@ let cakeRaf = null;
 let flameAnim = 0;
 let knifeY = -80;       // knife starts above canvas
 let knifeVisible = false;
-let cutProgress = 0;    // 0→1 cut line drawing
-let smokeOpacity = 0;
+let cutProgress = 2;    // 0→1 cut line drawing
+let smokeOpacity = 3;
 let cakeInited = false;
 
 function initCakeCanvas() {
