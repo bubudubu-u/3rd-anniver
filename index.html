@@ -694,7 +694,7 @@ nav::-webkit-scrollbar{display:none;}
 }
 
 /* ══════════════════════════════════════════
-   PAGE 18: KHATA (LOVE DIARY) 📖
+   PAGE 18: KHAT (LOVE DIARY) 📖
 ══════════════════════════════════════════ */
 #p18{gap:14px;padding-bottom:40px;}
 
@@ -1659,7 +1659,7 @@ nav::-webkit-scrollbar{display:none;}
     <button class="nb2" ontouchstart="goPage(15)"><span class="ni">✨</span>Sitare</button>
     <button class="nb2" ontouchstart="goPage(16)"><span class="ni">🌌</span>Universe</button>
     <button class="nb2" ontouchstart="goPage(17)"><span class="ni">🎂</span>Cake</button>
-    <button class="nb2" ontouchstart="goPage(18)"><span class="ni">📖</span>Khata</button>
+    <button class="nb2" ontouchstart="goPage(18)"><span class="ni">📖</span>Khat</button>
     <button class="nb2" ontouchstart="goPage(19)"><span class="ni">📻</span>Radio</button>
     <button class="nb2" ontouchstart="goPage(20)"><span class="ni">🪷</span>Shayari</button>
   </nav>
@@ -1878,15 +1878,14 @@ function calcWeekdays(){
   count = kitni baar saath manaya
 */
 const festData = [
-  {e:'🎂',name:'Birthday',nameHi:'जन्मदिन',count:3,color:'#ff4d6d',msg:'Teri muskaan dekh ke laga ki duniya ki sabse sundar cheez hu main — kyunki tum meri ho 💝'},
-  {e:'🪔',name:'Diwali',nameHi:'दीपावली',count:3,color:'#ffd700',msg:'Hazaron diye jale the us raat — par sabse roshan tum thi mere liye 🪔'},
-  {e:'🐅',name:'Durga Puja',nameHi:'दुर्गा पूजा',count:3,color:'#f97316',msg:'Maa Durga ki shakti jaisi ho tum — teen baar yeh khushiyan saath manai hain humne 🙏'},
-  {e:'🌅',name:'Chhath Puja',nameHi:'छठ पूजा',count:3,color:'#fb923c',msg:'Suraj ko argh diya humne — aur tum mere jeevan ka ujala ho ☀️'},
-  {e:'🎨',name:'Holi',nameHi:'होली',count:3,color:'#ec4899',msg:'Teen baar rang ude, teen baar hansna hua — aur tum har rang mein khoobsoorat lagi 🌈'},
-  {e:'🌾',name:'Navratri',nameHi:'नवरात्रि',count:5,color:'#c084fc',msg:'Paanch baar garba ke dhol ke saath tumhara pyaar — dil ki taal mein baj utha 💃'},
-  {e:'🌊',name:'Makar Sankranti',nameHi:'मकर संक्रान्ति',count:3,color:'#38bdf8',msg:'Til gur khao, aur hum saath rahe — yahi hai sabse badi meethas 🪁'},
-  {e:'🧵',name:'Raksha Bandhan',nameHi:'रक्षाबंधन',count:3,color:'#34d399',msg:'Yeh bandhan toh hai hi khaas — par tumhara saath sabse khaas hai 🤍'},
-  {e:'🌙',name:'Karwa Chauth',nameHi:'करवाचौथ',count:3,color:'#a78bfa',msg:'Chaand dekha tha us raat — aur tumhari aankhon mein poora chaand samaya tha 🌕'},
+  {e:'🎂',name:'Birthday',nameHi:'जन्मदिन',count:2,color:'#ff4d6d',msg:'Teri muskaan dekh ke laga ki duniya ki sabse sundar cheez hu main — kyunki tum meri ho 💝'},
+  {e:'🪔',name:'Diwali',nameHi:'दीपावली',count:2,color:'#ffd700',msg:'Hazaron diye jale the us raat — par sabse roshan tum thi mere liye 🪔'},
+  {e:'🐅',name:'Durga Puja',nameHi:'दुर्गा पूजा',count:2,color:'#f97316',msg:'Maa Durga ki shakti jaisi ho tum — teen baar yeh khushiyan saath manai hain humne 🙏'},
+  {e:'🌅',name:'Chhath Puja',nameHi:'छठ पूजा',count:2,color:'#fb923c',msg:'Suraj ko argh diya humne — aur tum mere jeevan ka ujala ho ☀️'},
+  {e:'🎨',name:'Holi',nameHi:'होली',count:2,color:'#ec4899',msg:'Teen baar rang ude, teen baar hansna hua — aur tum har rang mein khoobsoorat lagi 🌈'},
+  {e:'🌾',name:'Navratri',nameHi:'चैत्र नवरात्रि',count:3,color:'#c084fc',msg:'Paanch baar garba ke dhol ke saath tumhara pyaar — dil ki taal mein baj utha 💃'},
+  {e:'🌊',name:'Makar Sankranti',nameHi:'मकर संक्रान्ति',count:2,color:'#38bdf8',msg:'Til gur khao, aur hum saath rahe — yahi hai sabse badi meethas 🪁'},
+  {e:'🌙',name:'Karwa Chauth',nameHi:'करवाचौथ',count:2,color:'#a78bfa',msg:'Chaand dekha tha us raat — aur tumhari aankhon mein poora chaand samaya tha 🌕'},
   {e:'🐘',name:'Ganesh Chaturthi',nameHi:'गणेश चतुर्थी',count:3,color:'#fbbf24',msg:'Ganpati Bappa Morya! Teen baar humne ye khushi saath manai — dil bhar aaya 🙏'},
 ];
 
@@ -2167,8 +2166,8 @@ function showFinalAgreement() {
 
 // Questions for MUSKAN (about Ashu)
 const muskanQuestions = [
-  {q:"Mera favorite color kya hai?",opts:["Blue 💙","Red ❤️","Black 🖤","Green 💚"],ans:0,info:"Haan! Blue — bilkul tumhara rang 💙"},
-  {q:"Main kaun sa khana sabse zyada pasand karta hoon?",opts:["Pizza 🍕","Biryani 🍛","Momos 🥟","Burger 🍔"],ans:2,info:"Momos — aur tum jaanti thi na! 😄"},
+  {q:"Mera favorite color kya hai?",opts:["Blue 💙","Red ❤️","Black 🖤","Green 💚"],ans:0,info:"Haan! Black — bilkul tumhara rang 🖤"},
+  {q:"Main kaun sa khana sabse zyada pasand karta hoon?",opts:["Pizza 🍕","Biryani 🍛","Momos 🥟","Burger 🍔"],ans:2,info:"Biryani 🍛 — aur tum jaanti thi na! 😄"},
   {q:"Mujhe raat ko kab neend aati hai?",opts:["9 baje","11 baje","1 baje ke baad","Subah 3 baje"],ans:2,info:"Haan, raat ko jaagna meri aadat hai 🌙"},
   {q:"Mera sabse bada sapna kya hai?",opts:["Ek bada ghar","Apna business","Tumhare saath zindagi","Foreign trip"],ans:2,info:"Tumhare saath ek pyaari si zindagi — yahi mera sapna hai 💕"},
   {q:"Main gusse mein kya karta hoon?",opts:["Chup ho jaata hoon","Chillaata hoon","Bahar jaata hoon","Gana sunne lagta hoon"],ans:0,info:"Chup ho jaata hoon — aur tum samajh jaati ho na 🥺"},
